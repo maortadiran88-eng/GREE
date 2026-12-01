@@ -712,34 +712,87 @@
             color: var(--text3);
             margin: 14px 0 8px;
         }
+    
+/* ADMIN EDITOR */
+#adminEditBtn{display:none;position:fixed;left:14px;bottom:16px;z-index:800;border:0;border-radius:24px;padding:12px 16px;background:#6d28d9;color:white;font:800 14px Assistant;box-shadow:0 8px 24px #0005;cursor:pointer}#adminEditBtn.show{display:block}
+#adminEditor{display:none;position:fixed;inset:0;z-index:999;background:#0009;padding:12px;overflow:auto}#adminEditor.open{display:block}.ae-panel{max-width:680px;margin:12px auto;background:var(--surface);color:var(--text);border-radius:16px;overflow:hidden}.ae-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border)}.ae-body{padding:16px}.ae-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ae-field{margin-bottom:10px}.ae-field label{display:block;font-size:12px;font-weight:800;color:var(--text2);margin-bottom:4px}.ae-field input,.ae-field select,.ae-field textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-family:Assistant}.ae-field textarea{min-height:180px;direction:ltr;text-align:left}.ae-tabs{display:flex;gap:5px;overflow:auto;padding:8px;background:var(--surface2)}.ae-tab,.ae-btn{border:1px solid var(--border);border-radius:8px;padding:9px 12px;background:var(--surface);color:var(--text);font:700 13px Assistant;cursor:pointer}.ae-tab.active,.ae-btn.primary{background:#6d28d9;color:#fff;border-color:#6d28d9}.ae-pane{display:none}.ae-pane.active{display:block}.ae-note{font-size:12px;line-height:1.5;padding:9px;border-radius:8px;background:#ffc10722;border:1px solid #ffc10766;margin-bottom:10px}.ae-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tech-editing .tech-section{outline:2px dashed #8b5cf6}.tech-editing .tech-section-body{display:block}.tech-editing [contenteditable=true]{cursor:text}.tech-tools{display:none;gap:8px;margin-bottom:10px}.tech-editing .tech-tools{display:flex}@media(max-width:520px){.ae-grid{grid-template-columns:1fr}#adminEditor{padding:0}.ae-panel{margin:0}}
+/* FULL TECH ROW EDITOR */
+.tech-row-tools,.tech-section-tools,.tech-formatbar{display:none}.tech-editing .tech-row-tools{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:6px;background:var(--surface2);border-top:1px dashed var(--border)}.tech-editing .tech-section-tools{display:flex;gap:5px;flex-wrap:wrap;padding:7px 0}.tech-editing .tech-formatbar{display:flex;position:sticky;top:6px;z-index:10;gap:5px;flex-wrap:wrap;align-items:center;padding:8px;margin-bottom:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow)}.trb{border:1px solid var(--border);border-radius:7px;padding:6px 8px;background:var(--surface);color:var(--text);font:700 12px Assistant;cursor:pointer}.trb:hover{border-color:#7c3aed}.trb.danger{color:#fff;background:#dc2626;border-color:#dc2626}.tech-editing .tech-param{display:grid;grid-template-columns:minmax(70px,110px) 1fr;position:relative}.tech-editing .tech-param-code,.tech-editing .tech-param-text{min-height:34px;padding:8px;border-radius:5px;outline:none}.tech-editing .tech-param-code:focus,.tech-editing .tech-param-text:focus,.tech-editing .tech-section-header span:first-child:focus{box-shadow:0 0 0 2px #8b5cf6;background:#8b5cf611}.tech-param.row-highlight{background:#fff3a3!important;border-right:5px solid #f59e0b}.tech-param.row-important{background:#fee2e2!important;border-right:5px solid #dc2626}.tech-param.row-info{background:#dbeafe!important;border-right:5px solid #2563eb}.tech-param.row-success{background:#dcfce7!important;border-right:5px solid #16a34a}[data-theme="dark"] .tech-param.row-highlight{background:#664d03!important}[data-theme="dark"] .tech-param.row-important{background:#5f1b1b!important}[data-theme="dark"] .tech-param.row-info{background:#173b66!important}[data-theme="dark"] .tech-param.row-success{background:#14532d!important}.tech-editing .tech-section-header{padding-bottom:8px}.tech-editing .tech-section{margin-bottom:16px}.tech-row-tools select{border:1px solid var(--border);border-radius:7px;padding:5px;background:var(--surface);color:var(--text);font:700 12px Assistant}@media(max-width:550px){.tech-editing .tech-param{grid-template-columns:1fr}.tech-row-tools .trb{padding:6px}.tech-formatbar{font-size:12px}}
 
-        /* ===== ADMIN CONTENT EDITOR ===== */
-        .admin-only,.editor-tools,.editor-addbar{display:none!important}
-        body.tech-admin .admin-only,body.tech-admin .editor-tools,body.tech-admin .editor-addbar{display:flex!important}
-        .admin-toolbar{display:none;gap:7px;align-items:center;flex-wrap:wrap;padding:10px;margin-bottom:14px;background:rgba(255,193,7,.14);border:1px solid rgba(255,193,7,.5);border-radius:10px}
-        body.tech-admin .admin-toolbar{display:flex}
-        .editor-tools{gap:4px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
-        .editor-btn{border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:7px;padding:5px 8px;font-family:Assistant,sans-serif;font-size:11px;font-weight:800;cursor:pointer}
-        .editor-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.editor-btn.danger{color:var(--red)}
-        body.tech-admin [contenteditable="true"]{outline:1.5px dashed rgba(0,51,153,.35);outline-offset:2px;border-radius:4px;cursor:text;min-width:24px}
-        body.tech-admin [contenteditable="true"]:focus{outline:2px solid var(--blue);background:rgba(0,51,153,.06)}
-        body.tech-admin .tech-section-header{flex-wrap:wrap;gap:8px}
-        body.tech-admin .tech-param{grid-template-columns:52px minmax(100px,1fr) auto}
-        .editor-addbar{gap:6px;flex-wrap:wrap;padding-top:12px;margin-top:10px;border-top:1px dashed var(--border)}
-        .editor-step{position:relative}.editor-step>.editor-tools{position:static;margin-top:6px}
 
-        /* ===== SYNC / GITHUB PANEL ===== */
-        .sync-box{display:none;flex-direction:column;gap:8px;padding:12px;margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
-        .sync-box.open{display:flex}
-        .sync-box input{width:100%;padding:9px 10px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-family:Assistant,sans-serif;font-size:13px;direction:ltr;text-align:left}
-        .sync-box label{font-size:12px;font-weight:800;color:var(--text2)}
-        .sync-row{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center}
-        .sync-hint{font-size:11px;color:var(--text3);line-height:1.6}
-        .gas-name-row input{direction:rtl;text-align:right}
-        #editorStatus.ok{color:#1b8a3a}#editorStatus.warn{color:#c0392b}#editorStatus.busy{color:#b7791f}
-    </style>
+/* ===== AI EXPERT ===== */
+.ai-disclaimer{background:rgba(255,193,7,0.12);border:1.5px solid rgba(255,193,7,0.5);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.ai-disclaimer .ai-d-icon{font-size:18px;flex-shrink:0}
+.ai-disclaimer p{font-size:13px;line-height:1.65;color:var(--text);margin:0;font-weight:600}
+.ai-crumbs{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--text2);flex-wrap:wrap}
+.ai-back{border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:var(--radius-sm);padding:8px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.ai-back:active{transform:scale(0.96)}
+.ai-brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.ai-brand-btn{padding:18px 8px;border:2px solid var(--border);border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-weight:800;font-size:15px;font-family:inherit;background:var(--surface2);color:var(--text);transition:all var(--transition)}
+.ai-brand-btn:active{transform:scale(0.96)}
+.ai-brand-btn.b-gree{border-color:var(--blue);color:var(--blue)}
+.ai-brand-btn.b-prime{border-color:var(--orange);color:var(--orange)}
+.ai-brand-btn.b-toshiba{border-color:var(--red);color:var(--red)}
+.ai-model-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.ai-model-btn{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:start;transition:all var(--transition)}
+.ai-model-btn:active{transform:scale(0.98)}
+.ai-model-btn.selected{border-color:var(--accent);background:rgba(0,198,255,0.08)}
+.ai-empty{padding:16px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);color:var(--text2);font-size:14px;text-align:center}
+.ai-link-card{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);text-align:center}
+.ai-link-card .ai-lc-model{font-size:17px;font-weight:800;color:var(--text);margin-bottom:6px}
+.ai-link-card .ai-lc-hint{font-size:14px;color:var(--text2);margin-bottom:14px;line-height:1.6}
+.ai-open-btn{display:block;width:100%;padding:14px;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;font-family:inherit;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer}
+.ai-open-btn:active{transform:scale(0.98)}
+.ai-open-btn.disabled{background:var(--border);color:var(--text3);cursor:not-allowed;pointer-events:none}
+.ai-lc-warn{margin-top:10px;font-size:12px;color:var(--text3)}
+
+.ai-admin-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:8px 12px;border:1.5px dashed var(--orange);border-radius:var(--radius-sm);font-size:13px;font-weight:700;color:var(--text)}
+[data-theme="dark"] .ai-model-btn{background:#1c2128;border-color:#3d444d}
+[data-theme="dark"] .ai-open-btn{background:var(--accent);color:#0d1117}
+#ae-ai textarea{min-height:200px;font-family:'Space Mono',monospace;font-size:12px;direction:ltr;text-align:left}
+
+.ai-ed-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.ai-ed-row{display:grid;grid-template-columns:1fr 1.4fr auto;grid-template-areas:"b m d" "u u u";gap:6px;padding:10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.ai-ed-row input{width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:inherit;font-size:14px;box-sizing:border-box}
+.ai-ed-row input:nth-child(1){grid-area:b}.ai-ed-row input:nth-child(2){grid-area:m}.ai-ed-row input:nth-child(3){grid-area:u}.ai-ed-row .ai-del{grid-area:d}
+.ai-ed-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ai-ed-actions .ai-open-btn{width:auto;flex:1 1 100%}
+.ai-status{padding:10px 12px;margin-bottom:12px;border-radius:var(--radius-sm);background:rgba(46,160,67,0.12);border:1.5px solid rgba(46,160,67,0.5);font-size:13px;line-height:1.6;font-weight:600}
+</style>
 </head>
 <body>
+
+<!-- =====================================================================
+     ⚙️ AI EXPERT — קובץ הגדרות מרכזי (המקום היחיד לעריכה)
+     כדי להוסיף דגם: הוסף שורה חדשה בטבלת models.
+     כדי להחליף קישור: שנה את ה-url בשורה הרלוונטית.
+     כדי להוסיף מותג חדש: הוסף אותו ל-brands (לסדר ההצגה) והוסף לו שורות ב-models.
+     אין צורך לגעת בשום קוד אחר.
+====================================================================== -->
+<script id="ai-expert-config">
+const AI_EXPERT_CONFIG = {
+
+    // הודעת הבהרה שמוצגת עם הכניסה לקטגוריה
+    disclaimer: 'שימו לב: כלי זה מבוסס על בינה מלאכותית (AI) ומתבסס על ספרות טכנית שהוזנה למערכת. התשובות נועדו לסיוע והכוונה בשטח ואינן מחליפות בדיקה מקצועית, הנחיות יצרן רשמיות או שיקול דעת הנדסי.',
+
+    // הנחיה שמוצגת ליד כפתור הקישור
+    linkHint: 'לחץ לפתיחת עוזר ה-AI של הדגם ושאל את שאלתך',
+
+    // סדר הצגת המותגים
+    brands: ['GREE', 'TOSHIBA', 'PRIME'],
+
+    // טבלת המיפוי: מותג -> דגם מעבה -> קישור NotebookLM
+    // שורה = דגם אחד. url ריק ('') = יוצג "הקישור טרם הוגדר".
+    models: /*AI_MODELS_START*/ [
+        { brand: "PRIME", model: "PRIME-OM04-06", url: "https://notebook.google.com/notebook/24536eb9-6b2f-480c-bfad-96b27273de9c" },
+        { brand: "PRIME", model: "PRIME-OM08-12", url: "https://notebook.google.com/notebook/0ebcdd17-e922-4700-bda4-6220fdf28c6c" },
+        { brand: "PRIME", model: "PRIME-OM032-07-7G", url: "https://notebook.google.com/notebook/cd3b44cf-fe5c-482c-b207-666839a1b69c" },
+        { brand: "PRIME", model: "PRIME-OM08-12-7G", url: "https://notebook.google.com/notebook/cbc9ddcd-6601-40f4-a19f-b4793ae974f5" },
+        { brand: "TOSHIBA", model: "SMMS-U", url: "https://notebook.google.com/notebook/34257aea-928d-48b9-a36a-dc87a9b62582" },
+    ] /*AI_MODELS_END*/
+};
+</script>
+
 
 <!-- TOP NAV -->
 <nav class="top-nav">
@@ -763,6 +816,7 @@
     <button class="tab-btn" onclick="switchTab('conv', this)" data-i18n-tab="conv">🔄 המרות</button>
     <button class="tab-btn" onclick="switchTab('tech', this)" data-i18n-tab="tech">🔧 טכנאים</button>
     <button class="tab-btn" onclick="switchTab('videos', this)" data-i18n-tab="videos">🎥 סרטוני הדרכה</button>
+    <button class="tab-btn" onclick="switchTab('ai', this)" data-i18n-tab="ai">🤖 מומחה AI</button>
     <button class="tab-btn" onclick="switchTab('about', this)" data-i18n-tab="about">ℹ️ אודות</button>
 </div>
 
@@ -795,7 +849,6 @@
             <select id="sysType" onchange="initModels()">
                 <option value="MINI">MINI — מיני VRF</option>
                 <option value="MODULAR">MODULAR — מודולרי</option>
-                <option value="GMV6_HR">GMV6 - HEAT RECOVERY</option>
             </select>
         </div>
 
@@ -964,7 +1017,6 @@
             </div>
         </div>
 
-        <div id="gmv6HrSummary" class="hidden" style="margin-top:14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12px;color:var(--text2);line-height:1.7"></div>
         <!-- RESULT -->
         <div class="result-box" id="resultBox" style="background: var(--blue);">
             <div class="result-label" id="resultLabel">תוספת גז סופית נדרשת</div>
@@ -1071,25 +1123,6 @@
             <button class="btn-logout" onclick="techLogout()" data-i18n="tech_logout">יציאה</button>
         </div>
 
-        <div id="techAdminToolbar" class="admin-toolbar">
-            <strong style="font-size:13px;color:var(--text);">✏️ מצב עריכה — מנהל</strong>
-            <button type="button" class="editor-btn primary" onclick="editorAddSection()">+ טבלה חדשה</button>
-            <button type="button" class="editor-btn" onclick="editorResetBrand()">↺ שחזור המותג</button>
-            <button type="button" class="editor-btn primary" style="background:#1b8a3a;border-color:#1b8a3a" onclick="siteSaveFile()">💾 שמור והורד index.html</button>
-            <button type="button" class="editor-btn primary" onclick="siteTogglePanel('gasNamesBox')">✏️ שמות דגמים / סוג מערכת</button>
-            <button type="button" class="editor-btn danger" onclick="siteDiscardLocal()">בטל שינויים שלא נשמרו</button>
-            <span id="editorStatus" style="font-size:11px;color:var(--text3);margin-inline-start:auto;">טוען...</span>
-        </div>
-
-        <!-- GAS NAMES EDITOR (admin only) -->
-        <div id="gasNamesBox" class="sync-box">
-            <strong style="font-size:13px;color:var(--text);">✏️ עריכת שמות בתוספת גז</strong>
-            <div class="sync-hint">משנה רק את השם שמוצג. נתוני החישוב לא משתנים. שדה ריק = חזרה לשם המקורי. בסיום לחץ "שמור והורד index.html".</div>
-            <select id="gasEditBrand" onchange="renderGasNameEditor()">
-                <option value="GREE">GREE</option><option value="PRIME">PRIME</option><option value="TOSHIBA">TOSHIBA</option>
-            </select>
-            <div id="gasNameEditorList"></div>
-        </div>
         <!-- BRAND SELECTOR -->
         <div class="section-label" data-i18n="tech_choose_brand">בחר מותג</div>
         <div class="tech-brand-grid">
@@ -1444,6 +1477,17 @@
 </div>
 
 <!-- ==============================
+     PAGE: AI EXPERT
+================================= -->
+<div class="page" id="page-ai">
+    <div class="ai-disclaimer" role="note">
+        <span class="ai-d-icon">⚠️</span>
+        <p id="aiDisclaimer"></p>
+    </div>
+    <div id="aiBody"></div>
+</div>
+
+<!-- ==============================
      PAGE 4: ABOUT
 ================================= -->
 <div class="page" id="page-about">
@@ -1465,190 +1509,6 @@
     </div>
 </div>
 
-<script id="site-data" type="application/json">{
-  "version": 1,
-  "updated": 1795332629009,
-  "gasNames": {
-    "PRIME": {
-      "models": {
-        "MINI|PRIME 032": "PRIME 032 - 7G",
-        "MINI|PRIME 04": "PRIME 04 / PRIME 04 - 7G",
-        "MINI|PRIME 05": "PRIME 05 /  PRIME 05 - 7G",
-        "MINI|PRIME 06": "PRIME 06 /  PRIME 06 - 7G",
-        "MINI|PRIME 07": "PRIME 07 /  PRIME 07 - 7G",
-        "MINI|PRIME 08": "PRIME 08 /  PRIME 08 - 7G",
-        "MINI|PRIME 10": "PRIME 10 /  PRIME 10 - 7G",
-        "MINI|PRIME 12": "PRIME 12 /  PRIME 12 - 7G"
-      }
-    }
-  },
-  "tech": {
-    "GREE": null,
-    "PRIME": "\n            \u003cdiv class=\"tech-section\">\n                \u003cdiv class=\"tech-section-header\" onclick=\"toggleTechSection(this)\">\n                    \u003cspan>🔍 בדיקת פרמטרים — טרמוסטט\u003c/span>\u003cspan>▾\u003c/span>\n                \u003c/div>\n                \u003cdiv class=\"tech-section-body\">\n                    \u003cdiv class=\"tech-note\">כניסה: לחיצה על \u003cstrong>MENU\u003c/strong> למשך \u003cstrong>5 שניות\u003c/strong>\u003c/div>\n                    \u003cdiv style=\"height:10px;\">\u003c/div>\n                    \u003cdiv class=\"tech-param\">\u003cspan class=\"tech-param-code\">A\u003c/span>\u003cspan class=\"tech-param-text\">חיישן טמפרטורת פנים — \u003cstrong>Tai\u003c/strong>\u003c/span>\u003c/div>\n                    \u003cdiv class=\"tech-param\">\u003cspan class=\"tech-param-code\">B\u003c/span>\u003cspan class=\"tech-param-text\">חיישן טמפרטורת פנים — \u003cstrong>Tc1\u003c/strong>\u003c/span>\u003c/div>\n                    \u003cdiv class=\"tech-param\">\u003cspan class=\"tech-param-code\">C\u003c/span>\u003cspan class=\"tech-param-text\">חיישן טמפרטורת פנים — \u003cstrong>Tc2\u003c/strong>\u003c/span>\u003c/div>\n                    \u003cdiv class=\"tech-param\">\u003cspan class=\"tech-param-code\">D\u003c/span>\u003cspan class=\"tech-param-text\">מצב פתיחת שסתום PMV של יחידת פנים\u003c/span>\u003c/div>\n                    \u003cdiv class=\"tech-param\">\u003cspan class=\"tech-param-code\">E\u003c/span>\u003cspan class=\"tech-param-text\">כתובת (ADDRESS) של יחידת הפנים\u003c/span>\u003c/div>\n                    \u003cdiv class=\"tech-param\">\u003cspan class=\"tech-param-code\">F\u003c/span>\u003cspan class=\"tech-param-text\">כתובת ראשית (CENTRAL ADDRESS) של יחידת הפנים\u003c/span>\u003c/div>\n                \u003c/div>\n            \u003c/div>\n\n            \u003c!-- הגדרות דרך שלט -->\n            \u003cdiv class=\"tech-section\">\n                \u003cdiv class=\"tech-section-header\" onclick=\"toggleTechSection(this)\">\n                    \u003cspan>🎮 הגדרות דרך שלט\u003c/span>\u003cspan>▾\u003c/span>\n                \u003c/div>\n                \u003cdiv class=\"tech-section-body open\">\n\n                    \u003c!-- סגירת שסתום -->\n                    \u003cdiv class=\"tech-sub-title\">1. סגירת שסתום במאייד עילי\u003c/div>\n                    \u003cdiv class=\"tech-note\" style=\"background:rgba(255,193,7,0.18);border-color:rgba(255,193,7,0.6);font-size:13px;\">\n                        ⚠️ במידה ורוצים לסגור שסתום במאייד במצב חימום\n                    \u003c/div>\n                    \u003cdiv style=\"height:8px;\">\u003c/div>\n                    \u003cdiv style=\"display:flex;flex-direction:column;gap:8px;\">\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">1\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">הדלק את המאייד במצב \u003cstrong>חימום\u003c/strong> על \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">16 מעלות\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">2\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">לחץ על כפתור \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">SLEEP\u003c/strong> — \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">4 פעמים\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">3\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">המזגן \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">יצפצף\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">4\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">עלה ל-\u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">17 מעלות\u003c/strong> ואז \u003cstrong>כבה\u003c/strong> את המזגן\u003c/span>\n                        \u003c/div>\n                    \u003c/div>\n\n                    \u003cdiv style=\"height:16px;\">\u003c/div>\n\n                    \u003c!-- חזרה מהפסקת חשמל -->\n                    \u003cdiv class=\"tech-sub-title\">2. חזרה מהפסקת חשמל (Auto Restart)\u003c/div>\n                    \u003cdiv class=\"tech-note\">בטרמוסטט — לחץ על \u003cstrong>MENU\u003c/strong> | בשלט — לחץ על \u003cstrong>SLEEP\u003c/strong>\u003cbr>יש ללחוץ \u003cstrong>10 פעמים\u003c/strong> בהפרש של \u003cstrong>5 שניות\u003c/strong> בין כל לחיצה\u003c/div>\n                    \u003cdiv style=\"height:8px;\">\u003c/div>\n                    \u003cdiv class=\"tech-param\">\n                        \u003cspan class=\"tech-param-code\">🔔🔔\u003c/span>\n                        \u003cspan class=\"tech-param-text\">\u003cstrong>2 צפצופים\u003c/strong> — Auto Restart \u003cstrong>מבוטל\u003c/strong>\u003c/span>\n                    \u003c/div>\n                    \u003cdiv class=\"tech-param\">\n                        \u003cspan class=\"tech-param-code\">🔔🔔🔔🔔\u003c/span>\n                        \u003cspan class=\"tech-param-text\">\u003cstrong>4 צפצופים\u003c/strong> — Auto Restart \u003cstrong>פעיל\u003c/strong> (ידלק בחזרת חשמל)\u003c/span>\n                    \u003c/div>\n\n                    \u003cdiv style=\"height:16px;\">\u003c/div>\n\n                    \u003c!-- צפייה באוויר חוזר -->\n                    \u003cdiv class=\"tech-sub-title\">3. צפייה באוויר חוזר במאייד עילי\u003c/div>\n                    \u003cdiv class=\"tech-note\">על מנת לראות את האוויר חוזר במאייד עילי יש ללחוץ \u003cstrong>10 פעמים\u003c/strong> על כפתור \u003cstrong>LIGHT\u003c/strong>\u003c/div>\n\n                    \u003cdiv style=\"height:16px;\">\u003c/div>\n\n                    \u003c!-- זיוף רגש אוויר חוזר בחימום -->\n                    \u003cdiv class=\"tech-sub-title\">4. זיוף רגש אוויר חוזר בחימום — מאייד עילי\u003c/div>\n                    \u003cdiv style=\"display:flex;flex-direction:column;gap:8px;\">\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">1\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">הדלק במצב \u003cstrong>חימום\u003c/strong> על \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">30 מעלות\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">2\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">לחץ על כפתור \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">SLEEP\u003c/strong> — \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">7 פעמים\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">3\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">המזגן \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">יצפצף\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">4\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">הורד טמפרטורה ואשר \u003cstrong>בכיבוי\u003c/strong> המזגן\u003c/span>\n                        \u003c/div>\n                    \u003c/div>\n                    \u003cdiv class=\"tech-note\" style=\"margin-top:8px;\">💡 כל \u003cstrong>מעלה\u003c/strong> שמורידים = \u003cstrong>מעלה\u003c/strong> זיוף. לדוגמה: הורדה של 2 מעלות = זיוף של 2 מעלות\u003c/div>\n\n                    \u003cdiv style=\"height:16px;\">\u003c/div>\n\n                    \u003c!-- זיוף רגש אוויר חוזר בקירור -->\n                    \u003cdiv class=\"tech-sub-title\">5. זיוף רגש אוויר חוזר בקירור — מאייד עילי\u003c/div>\n                    \u003cdiv style=\"display:flex;flex-direction:column;gap:8px;\">\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">1\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">הדלק במצב \u003cstrong>קירור\u003c/strong> על \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">23 מעלות\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">2\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">לחץ על כפתור \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">SLEEP\u003c/strong> — \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">7 פעמים\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">3\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">המזגן \u003cstrong style=\"background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;\">יצפצף\u003c/strong>\u003c/span>\n                        \u003c/div>\n                        \u003cdiv style=\"display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);\" class=\"\">\n                            \u003cspan style=\"background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">4\u003c/span>\n                            \u003cspan style=\"font-size:14px;color:var(--text);\">הורד או העלה טמפרטורה ואשר \u003cstrong>בכיבוי\u003c/strong> המזגן\u003c/span>\n                        \u003c/div>\n                    \u003c/div>\n\n                    \u003cdiv style=\"height:16px;\">\u003c/div>\n\n                    \u003c!-- משאבת מים מדגם 7G -->\n                    \u003cdiv class=\"tech-sub-title\">6. משאבת מים מובנית — מאייד עילי מדגם 7G\u003c/div>\n                    \u003cdiv class=\"tech-note\">מאייד עילי מדגם \u003cstrong>7G\u003c/strong> מגיע עם משאבת מים מובנית. להפעלה יש ללחוץ \u003cstrong>6 פעמים\u003c/strong> על כפתור \u003cstrong>HEALTH\u003c/strong>\u003c/div>\n                    \u003cdiv style=\"height:8px;\">\u003c/div>\n                    \u003cdiv class=\"tech-param\">\n                        \u003cspan class=\"tech-param-code\">🔔🔔🔔🔔\u003c/span>\n                        \u003cspan class=\"tech-param-text\">\u003cstrong>4 צפצופים\u003c/strong> — המשאבה \u003cstrong>עובדת\u003c/strong>\u003c/span>\n                    \u003c/div>\n                    \u003cdiv class=\"tech-param\">\n                        \u003cspan class=\"tech-param-code\">🔔🔔\u003c/span>\n                        \u003cspan class=\"tech-param-text\">\u003cstrong>2 צפצופים\u003c/strong> — המשאבה \u003cstrong>כבויה\u003c/strong>\u003c/span>\n                    \u003c/div>\n\n                \u003c/div>\n            \u003c/div>\n        ",
-    "TOSHIBA": null
-  }
-}</script>
-<script>
-/* ==========================================================
-   sync.js — עריכת מנהל + כפתור "שמור והורד index.html"
-   * השינויים נשמרים במכשיר בזמן העריכה.
-   * בלחיצה על "שמור" נוצר index.html חדש שכולל את כל השינויים.
-   * מעלים אותו ל-GitHub במקום הישן וכולם רואים את השינויים.
-   ========================================================== */
-(function () {
-    'use strict';
-    var CACHE_KEY = 'vrf-site-data-v1';
-    var EDITOR_KEY = 'vrf-tech-editor-v2-';
-    var BRANDS = ['GREE', 'PRIME', 'TOSHIBA'];
-
-    function blank() { return { version: 1, updated: 0, gasNames: {}, tech: { GREE: null, PRIME: null, TOSHIBA: null } }; }
-    function normalize(d) {
-        var o = blank();
-        if (!d || typeof d !== 'object') return o;
-        o.updated = Number(d.updated) || 0;
-        o.gasNames = (d.gasNames && typeof d.gasNames === 'object') ? d.gasNames : {};
-        BRANDS.forEach(function (b) { o.tech[b] = (d.tech && typeof d.tech[b] === 'string') ? d.tech[b] : null; });
-        return o;
-    }
-    function readJSON(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
-
-    // הנתונים שנאפו לתוך הקובץ (מה שכולם רואים)
-    var BAKED = (function () {
-        var el = document.getElementById('site-data');
-        try { return normalize(JSON.parse(el.textContent)); } catch (e) { return blank(); }
-    })();
-    var SITE = blank();
-    var local = normalize(readJSON(CACHE_KEY));
-    // הגרסה החדשה יותר מנצחת: עריכה מקומית שלא נשמרה / או הקובץ המעודכן
-    SITE = (local.updated > BAKED.updated) ? local : BAKED;
-
-    function saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(SITE)); } catch (e) {} }
-    function mirrorTechToLocal() {
-        BRANDS.forEach(function (b) {
-            try {
-                if (typeof SITE.tech[b] === 'string') localStorage.setItem(EDITOR_KEY + b, SITE.tech[b]);
-                else localStorage.removeItem(EDITOR_KEY + b);
-            } catch (e) {}
-        });
-    }
-    function collectTech() {
-        BRANDS.forEach(function (b) {
-            var v = null; try { v = localStorage.getItem(EDITOR_KEY + b); } catch (e) {}
-            SITE.tech[b] = (typeof v === 'string') ? v : null;
-        });
-    }
-    // חייב לרוץ לפני שהאתר קורא את תוכן הטכנאים
-    saveCache();
-    mirrorTechToLocal();
-
-    // ---------- שמות מוצגים ----------
-    window.gasName = function (brand, kind, key, fallback) {
-        var g = SITE.gasNames, v = g && g[brand] && g[brand][kind] && g[brand][kind][key];
-        return (typeof v === 'string' && v.trim()) ? v : fallback;
-    };
-    function gasSetName(brand, kind, key, value) {
-        var g = SITE.gasNames; g[brand] = g[brand] || {}; g[brand][kind] = g[brand][kind] || {};
-        var v = String(value || '').trim();
-        if (v) g[brand][kind][key] = v; else delete g[brand][kind][key];
-        gasRefreshLabels();
-        window.siteDataChanged();
-    }
-    function gasRefreshLabels() {
-        if (typeof applySystemTypes !== 'function') return;
-        applySystemTypes();
-        var sys = document.getElementById('sysType');
-        if (!sys || typeof currentBrand === 'undefined' || !currentBrand) return;
-        document.querySelectorAll('#modelList select').forEach(function (sel) {
-            Array.prototype.forEach.call(sel.options, function (o) {
-                if (o.value) o.text = modelLabel(currentBrand, sys.value, o.value);
-            });
-        });
-    }
-
-    window.renderGasNameEditor = function () {
-        var root = document.getElementById('gasNameEditorList'), bs = document.getElementById('gasEditBrand');
-        if (!root || !bs || typeof getModelList !== 'function') return;
-        var b = bs.value; root.innerHTML = '';
-        var types = b === 'GREE' ? ['MINI', 'MODULAR', 'GMV6_HR'] : ['MINI', 'MODULAR'];
-        function addRow(title, kind, key, fallback) {
-            var w = document.createElement('div'); w.className = 'sync-row gas-name-row';
-            var l = document.createElement('label'); l.textContent = title;
-            var i = document.createElement('input'); i.type = 'text';
-            i.value = window.gasName(b, kind, key, fallback); i.placeholder = fallback;
-            i.addEventListener('change', function () { gasSetName(b, kind, key, i.value); });
-            w.appendChild(l); w.appendChild(i); root.appendChild(w);
-        }
-        function head(text) {
-            var h = document.createElement('div');
-            h.style.cssText = 'font-size:12px;font-weight:800;color:var(--blue);margin-top:10px';
-            h.textContent = text; root.appendChild(h);
-        }
-        head('סוגי מערכת');
-        types.forEach(function (t) { addRow('סוג מערכת', 'types', t, defaultTypeLabel(t)); });
-        types.forEach(function (t) {
-            head('דגמים — ' + defaultTypeLabel(t));
-            getModelList(b, t).forEach(function (m) { addRow('דגם', 'models', t + '|' + m, defaultModelLabel(b, t, m)); });
-        });
-    };
-
-    // ---------- סטטוס ----------
-    function setStatus() {
-        var el = document.getElementById('editorStatus'); if (!el) return;
-        var dirty = SITE.updated > BAKED.updated;
-        el.textContent = dirty ? '⚠️ יש שינויים שלא נשמרו לקובץ — לחץ "שמור והורד index.html"' : '✓ אין שינויים חדשים';
-        el.className = dirty ? 'warn' : 'ok';
-    }
-    window.siteDataChanged = function () {
-        collectTech(); SITE.updated = Date.now(); saveCache(); setStatus();
-    };
-
-    window.siteTogglePanel = function (id) {
-        var e = document.getElementById(id); if (!e) return;
-        e.classList.toggle('open');
-        if (id === 'gasNamesBox' && e.classList.contains('open')) window.renderGasNameEditor();
-    };
-
-    // ---------- יצירת index.html חדש ----------
-    function safeJSON(obj) {
-        return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-    }
-    window.siteSaveFile = async function () {
-        collectTech();
-        if (!SITE.updated) SITE.updated = Date.now();
-        saveCache();
-        var src;
-        try {
-            var r = await fetch(location.href.split('#')[0].split('?')[0], { cache: 'no-store' });
-            if (!r.ok) throw 0;
-            src = await r.text();
-        } catch (e) {
-            alert('לא ניתן ליצור קובץ כשהאתר נפתח מהמחשב. פתח את האתר מכתובת GitHub Pages ונסה שוב.');
-            return;
-        }
-        var re = /<script id="site-data" type="application\/json">[\s\S]*?<\/script>/;
-        if (!re.test(src)) { alert('לא נמצא אזור הנתונים בקובץ האתר.'); return; }
-        var block = '<script id="site-data" type="application/json">' + safeJSON(SITE) + '</' + 'script>';
-        var out = src.replace(re, function () { return block; });
-        var blob = new Blob([out], { type: 'text/html;charset=utf-8' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'index.html';
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-        var el = document.getElementById('editorStatus');
-        if (el) { el.textContent = '✓ index.html הורד — החלף אותו ב-GitHub'; el.className = 'ok'; }
-    };
-
-    window.siteDiscardLocal = function () {
-        if (!confirm('לבטל את כל השינויים שלא נשמרו ולחזור לגרסה שבאתר?')) return;
-        SITE = normalize(BAKED); saveCache(); mirrorTechToLocal(); location.reload();
-    };
-
-    window.siteAdminInit = function () { window.renderGasNameEditor(); setStatus(); };
-    window.addEventListener('load', function () { gasRefreshLabels(); });
-})();
-
-</script>
 <script>
 // ===========================
 // TRANSLATIONS
@@ -1786,7 +1646,10 @@ function setLang(lang) {
 
     // Select options
     const sysType = document.getElementById('sysType');
-    if (sysType) { applySystemTypes(); }
+    if (sysType) {
+        sysType.options[0].text = t.mini;
+        sysType.options[1].text = t.modular;
+    }
     const ratio = document.getElementById('ratio');
     if (ratio && ratio.options[0]) ratio.options[0].text = t.choose_ratio;
 
@@ -1828,71 +1691,47 @@ window.addEventListener('DOMContentLoaded', () => setLang(currentLang));
 // TECHNICIAN PORTAL
 // ===========================
 const TECH_PASSWORD = 'Tadiran2026';
-const TECH_ADMIN_PASSWORD = 'Maor2026';
-let techIsAdmin = false;
-const EDITOR_KEY = 'vrf-tech-editor-v2-';
-const editorOriginal = {};
+const ADMIN_PASSWORD = 'Maor2026';
 
 function techLogin() {
     const pw = document.getElementById('techPassword').value;
-    if (pw === TECH_PASSWORD || pw === TECH_ADMIN_PASSWORD) {
-        techIsAdmin = pw === TECH_ADMIN_PASSWORD;
-        localStorage.setItem('vrf-tech-auth', techIsAdmin ? 'admin' : 'viewer');
+    if (pw === TECH_PASSWORD || pw === ADMIN_PASSWORD) {
+        localStorage.setItem('vrf-tech-auth', '1');
+        if (pw === ADMIN_PASSWORD) {
+            localStorage.setItem('vrf-admin-auth', '1');
+        } else {
+            localStorage.removeItem('vrf-admin-auth');
+        }
         showTechPortal();
+        if (typeof aeAuth === 'function') aeAuth();
     } else {
         document.getElementById('techError').style.display = 'block';
         document.getElementById('techPassword').value = '';
     }
 }
+
 function techLogout() {
-    localStorage.removeItem('vrf-tech-auth'); techIsAdmin=false;
-    document.body.classList.remove('tech-admin');
+    localStorage.removeItem('vrf-tech-auth');
+    localStorage.removeItem('vrf-admin-auth');
     document.getElementById('techPortal').classList.add('hidden');
-    document.getElementById('techLock').style.display='block';
-    document.getElementById('techPassword').value='';
-    document.getElementById('techError').style.display='none';
+    document.getElementById('techLock').style.display = 'block';
+    document.getElementById('techPassword').value = '';
+    document.getElementById('techError').style.display = 'none';
 }
+
 function showTechPortal() {
-    editorCaptureOriginals(); editorLoadAll();
-    document.getElementById('techLock').style.display='none';
+    document.getElementById('techLock').style.display = 'none';
     document.getElementById('techPortal').classList.remove('hidden');
-    document.body.classList.toggle('tech-admin',techIsAdmin);
-    if(techIsAdmin){ editorDecorateAll(); if(window.siteAdminInit) siteAdminInit(); }
 }
+
+// Check on tab switch
 function checkTechAuth() {
-    const mode=localStorage.getItem('vrf-tech-auth');
-    techIsAdmin=mode==='admin';
-    if(mode==='admin'||mode==='viewer') showTechPortal();
-    else {document.getElementById('techLock').style.display='block';document.getElementById('techPortal').classList.add('hidden');}
+    if (localStorage.getItem('vrf-tech-auth') === '1') showTechPortal();
+    else {
+        document.getElementById('techLock').style.display = 'block';
+        document.getElementById('techPortal').classList.add('hidden');
+    }
 }
-function editorBrandEl(brand=currentTechBrand){return document.getElementById('tech-'+String(brand||'').toLowerCase())}
-function editorCaptureOriginals(){['GREE','PRIME','TOSHIBA'].forEach(b=>{const e=editorBrandEl(b);if(e&&!editorOriginal[b])editorOriginal[b]=e.innerHTML})}
-function editorLoadAll(){['GREE','PRIME','TOSHIBA'].forEach(b=>{const v=localStorage.getItem(EDITOR_KEY+b),e=editorBrandEl(b);if(v&&e)e.innerHTML=v})}
-function editorClean(clone){clone.querySelectorAll('.editor-tools,.editor-addbar').forEach(x=>x.remove());clone.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));clone.querySelectorAll('.editor-step').forEach(x=>x.classList.remove('editor-step'))}
-function editorSave(brand=currentTechBrand){const e=editorBrandEl(brand);if(!e)return;const c=e.cloneNode(true);editorClean(c);localStorage.setItem(EDITOR_KEY+brand,c.innerHTML);const st=document.getElementById('editorStatus');if(st){}if(window.siteDataChanged)siteDataChanged();}
-function editorButton(text,action,danger=false){const b=document.createElement('button');b.type='button';b.className='editor-btn'+(danger?' danger':'');b.textContent=text;b.onclick=e=>{e.stopPropagation();action()};return b}
-function editorEditable(el){if(!el)return;el.contentEditable='true';el.oninput=()=>editorSave();el.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();el.blur()}}}
-function editorMove(el,dir){const p=el.parentElement;if(dir<0&&el.previousElementSibling)p.insertBefore(el,el.previousElementSibling);if(dir>0&&el.nextElementSibling)p.insertBefore(el.nextElementSibling,el);editorSave();editorDecorateAll()}
-function editorToolsFor(el,canEdit=true){const t=document.createElement('span');t.className='editor-tools';if(canEdit)t.append(editorButton('עריכה',()=>{const target=el.matches('.tech-section')?el.querySelector('.tech-section-header>span:first-child'):el;editorEditable(target);target.focus()}));t.append(editorButton('↑',()=>editorMove(el,-1)));t.append(editorButton('↓',()=>editorMove(el,1)));t.append(editorButton('מחיקה',()=>{if(confirm('למחוק פריט זה?')){el.remove();editorSave();editorDecorateAll()}},true));return t}
-function editorDecorateAll(){if(!techIsAdmin)return;['GREE','PRIME','TOSHIBA'].forEach(b=>editorDecorateBrand(editorBrandEl(b)))}
-function editorDecorateBrand(root){if(!root)return;root.querySelectorAll('.editor-tools,.editor-addbar').forEach(x=>x.remove());root.querySelectorAll('.tech-section').forEach(sec=>{
- const h=sec.querySelector(':scope>.tech-section-header'),body=sec.querySelector(':scope>.tech-section-body');if(!h||!body)return;
- editorEditable(h.querySelector('span:first-child'));h.append(editorToolsFor(sec,false));
- body.querySelectorAll('.tech-sub-title').forEach(x=>{editorEditable(x);x.append(editorToolsFor(x,false))});
- body.querySelectorAll('.tech-note').forEach(x=>{editorEditable(x);x.append(editorToolsFor(x,false))});
- body.querySelectorAll('.tech-param').forEach(x=>{editorEditable(x.querySelector('.tech-param-code'));editorEditable(x.querySelector('.tech-param-text'));x.append(editorToolsFor(x,false))});
- // PRIME custom numbered instruction cards
- body.querySelectorAll('div[style*="align-items:flex-start"]').forEach(x=>{const spans=x.querySelectorAll(':scope>span');if(spans.length>=2){x.classList.add('editor-step');editorEditable(spans[0]);editorEditable(spans[1]);x.append(editorToolsFor(x,false))}});
- const add=document.createElement('div');add.className='editor-addbar';add.append(editorButton('+ קוד ונושא',()=>editorAddParam(body)));add.append(editorButton('+ כותרת/נושא',()=>editorAddSubtitle(body)));add.append(editorButton('+ הערה צהובה',()=>editorAddNote(body)));add.append(editorButton('+ שלב הוראה',()=>editorAddStep(body)));body.append(add);
- })}
-function editorInsert(body,node){const bar=body.querySelector(':scope>.editor-addbar');body.insertBefore(node,bar||null);editorSave();editorDecorateAll();node.scrollIntoView({behavior:'smooth',block:'center'})}
-function editorAddParam(body){const c=prompt('קוד חדש:');if(c===null)return;const v=prompt('נושא / הסבר:');if(!v)return;const n=document.createElement('div');n.className='tech-param';n.innerHTML='<span class="tech-param-code"></span><span class="tech-param-text"></span>';n.children[0].textContent=c;n.children[1].textContent=v;editorInsert(body,n)}
-function editorAddSubtitle(body){const v=prompt('שם הכותרת / הנושא:');if(!v)return;const n=document.createElement('div');n.className='tech-sub-title';n.textContent=v;editorInsert(body,n)}
-function editorAddNote(body){const v=prompt('הטקסט שיודגש בצהוב:');if(!v)return;const n=document.createElement('div');n.className='tech-note';n.textContent=v;editorInsert(body,n)}
-function editorAddStep(body){const num=prompt('מספר השלב:','1');if(num===null)return;const v=prompt('תוכן ההוראה:');if(!v)return;const n=document.createElement('div');n.className='editor-step';n.style.cssText='display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);margin-top:8px';n.innerHTML='<span style="background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0"></span><span style="font-size:14px;color:var(--text)"></span>';n.children[0].textContent=num;n.children[1].textContent=v;editorInsert(body,n)}
-function editorAddSection(){if(!currentTechBrand){alert('יש לבחור מותג קודם');return}const v=prompt('שם הטבלה החדשה:');if(!v)return;const n=document.createElement('div');n.className='tech-section';n.innerHTML='<div class="tech-section-header" onclick="toggleTechSection(this)"><span></span><span>▾</span></div><div class="tech-section-body"></div>';n.querySelector('span').textContent=v;editorBrandEl().append(n);editorSave();editorDecorateAll()}
-function editorResetBrand(){if(!currentTechBrand||!confirm('לשחזר את המותג לתוכן המקורי?'))return;localStorage.removeItem(EDITOR_KEY+currentTechBrand);editorBrandEl().innerHTML=editorOriginal[currentTechBrand];editorDecorateAll();if(window.siteDataChanged)siteDataChanged()}
-window.addEventListener('DOMContentLoaded',editorCaptureOriginals);
 
 // ===========================
 // VIDEO TUTORIALS — LOCK
@@ -1944,7 +1783,6 @@ function selectTechBrand(brand, el) {
     el.classList.add('active');
     ['tech-gree','tech-prime','tech-toshiba'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('tech-' + brand.toLowerCase()).classList.remove('hidden');
-    if (techIsAdmin) editorDecorateBrand(editorBrandEl(brand));
 }
 
 function toggleTechSection(header) {
@@ -2052,57 +1890,7 @@ function selectBrand(brand) {
     if (f10)  f10.innerText  = f["1"]     ? `(${f["1"]}g)`     : '';
     if (f118) f118.innerText = f["1 1/8"] ? `(${f["1 1/8"]}g)` : '';
 
-    applySystemTypes();
     initModels();
-}
-
-// ===== רשימות דגמים ושמות מוצגים =====
-function getModelList(brand, type) {
-    if (brand === 'TOSHIBA') {
-        return type === 'MINI' ? [
-            'MCY-MHP0404','MCY-MHP0504','MCY-MHP0604',
-            'MCY-0806','MCY-1006','MCY-1004','MCY-1204','MCY-1206'
-        ] : ['SMMSU'];
-    }
-    if (brand === 'PRIME') {
-        return type === 'MINI'
-            ? ['PRIME 032','PRIME 04','PRIME 05','PRIME 06','PRIME 07','PRIME 08','PRIME 10','PRIME 12']
-            : ['MODULAR 08','MODULAR 10','MODULAR 12','MODULAR 14','MODULAR 16','MODULAR 18','MODULAR 20','MODULAR 22','MODULAR 24','MODULAR 26'];
-    }
-    if (type === 'MINI') return ['80','100','120','140','160','224','280','335'];
-    if (type === 'GMV6_HR') return ['224','280','335','400','450','504','560','615'];
-    return Object.keys(greeFullData);
-}
-function defaultModelLabel(brand, type, m) {
-    if (brand === 'GREE' && type === 'GMV6_HR') {
-        const kw={224:'22.4',280:'28.0',335:'33.5',400:'40.0',450:'45.0',504:'50.4',560:'56.0',615:'61.5'}[m];
-        return `GMV6 HR ${kw} kW (GMV-${m})`;
-    }
-    return brand === 'GREE' ? 'GMV-' + m : m;
-}
-function modelLabel(brand, type, m) {
-    return gasName(brand, 'models', type + '|' + m, defaultModelLabel(brand, type, m));
-}
-function defaultTypeLabel(type) {
-    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.he;
-    return type === 'MINI' ? t.mini : type === 'MODULAR' ? t.modular : 'GMV6 - HEAT RECOVERY';
-}
-function typeLabel(brand, type) {
-    return gasName(brand, 'types', type, defaultTypeLabel(type));
-}
-// GMV6 HEAT RECOVERY קיים רק במותג GREE
-function applySystemTypes() {
-    const sel = document.getElementById('sysType');
-    if (!sel) return;
-    const keep = sel.value;
-    const types = (currentBrand && currentBrand !== 'GREE') ? ['MINI','MODULAR'] : ['MINI','MODULAR','GMV6_HR'];
-    sel.innerHTML = '';
-    types.forEach(tp => {
-        const o = document.createElement('option');
-        o.value = tp; o.textContent = typeLabel(currentBrand, tp);
-        sel.appendChild(o);
-    });
-    sel.value = types.includes(keep) ? keep : 'MINI';
 }
 
 function initModels() {
@@ -2112,7 +1900,7 @@ function initModels() {
     const label = document.getElementById('modelLabel');
     list.innerHTML = '';
 
-    const count = (currentBrand === 'GREE' && (type === 'MODULAR' || type === 'GMV6_HR')) ? 4 : 1;
+    const count = (currentBrand === 'GREE' && type === 'MODULAR') ? 4 : 1;
     label.innerText = count > 1 ? 'בחר עד 4 מעבים:' : 'בחר דגם:';
 
     for (let i = 1; i <= count; i++) {
@@ -2126,10 +1914,27 @@ function initModels() {
         def.innerText = count > 1 ? `— מעבה ${i} —` : '— בחר דגם —';
         sel.appendChild(def);
 
-        getModelList(currentBrand, type).forEach(m => {
+        let models = [];
+        if (currentBrand === 'TOSHIBA') {
+            models = type === 'MINI' ? [
+                'MCY-MHP0404','MCY-MHP0504','MCY-MHP0604',
+                'MCY-0806','MCY-1006','MCY-1004','MCY-1204','MCY-1206'
+            ] : ['SMMSU'];
+        } else if (currentBrand === 'PRIME') {
+            models = type === 'MINI'
+                ? ['PRIME 032','PRIME 04','PRIME 05','PRIME 06','PRIME 07','PRIME 08','PRIME 10','PRIME 12']
+                : ['MODULAR 08','MODULAR 10','MODULAR 12','MODULAR 14','MODULAR 16','MODULAR 18','MODULAR 20','MODULAR 22','MODULAR 24','MODULAR 26'];
+        } else {
+            models = type === 'MINI'
+                ? ['80','100','120','140','160','224','280','335']
+                : Object.keys(greeFullData);
+        }
+
+        models.forEach(m => {
             const o = document.createElement('option');
             o.value = m;
-            o.innerText = modelLabel(currentBrand, type, m);
+            // GREE — הצג עם קידומת GMV-
+            o.innerText = (currentBrand === 'GREE') ? 'GMV-' + m : m;
             sel.appendChild(o);
         });
         list.appendChild(sel);
@@ -2208,7 +2013,6 @@ function calculate() {
 
     if (factors["1"])     totalG += (parseFloat(document.getElementById('p10').value)  || 0) * factors["1"];
     if (factors["1 1/8"]) totalG += (parseFloat(document.getElementById('p118').value) || 0) * factors["1 1/8"];
-    const pipeTotalG=totalG; let moduleExtraG=0; let selectedModules=0;
 
     for (let i = 1; i <= 4; i++) {
         const sel = document.getElementById('modelSelect' + i);
@@ -2221,7 +2025,7 @@ function calculate() {
                 const small = ['80','100','120','140','160'];
                 if (small.includes(model) && units > 2) totalG += (units - 2) * 300;
             } else if (ratio && greeFullData[model]) {
-                const addG=greeFullData[model][ratio][units >= 4 ? 1 : 0]*1000; totalG+=addG; moduleExtraG+=addG; selectedModules++;
+                totalG += greeFullData[model][ratio][units >= 4 ? 1 : 0] * 1000;
             }
         } else if (currentBrand === 'PRIME' && type === 'MODULAR') {
             const primeMap = {"MODULAR 18":0.5,"MODULAR 20":4,"MODULAR 22":4.5,"MODULAR 24":4.5,"MODULAR 26":5};
@@ -2233,7 +2037,6 @@ function calculate() {
         totalG += toshibaCalcExtra();
         if (type === 'MODULAR') totalG += smmsuCalcExtra();
     }
-    const sm=document.getElementById('gmv6HrSummary'),isHR=currentBrand==='GREE'&&type==='GMV6_HR'; if(sm){sm.classList.toggle('hidden',!isHR);if(isHR){const ug=units>=4?'4 מאיידים ומעלה':'עד 3 מאיידים';sm.innerHTML=`<strong>פירוט חישוב GMV6 Heat Recovery</strong><br>צנרת נוזל: ${(pipeTotalG/1000).toFixed(3)} ק"ג<br>תוספת מודולים (${selectedModules}, ${ug}, דיברסיטי ${ratio}%): ${(moduleExtraG/1000).toFixed(3)} ק"ג`;}}
     document.getElementById('totalResult').innerText = (totalG / 1000).toFixed(3);
 }
 
@@ -2858,5 +2661,284 @@ function removeSMMSUUnit(idx) {
 
 </script>
 
+<button id="adminEditBtn" type="button" onclick="aeOpen()">✏️ עריכת האתר</button><div id="adminEditor"><div class="ae-panel"><div class="ae-head"><b>✏️ עורך האתר</b><button class="ae-btn" onclick="aeClose()">✕</button></div><div class="ae-tabs"><button class="ae-tab active" onclick="aeTab('general',this)">כללי</button><button class="ae-tab" onclick="aeTab('gas',this)">תוספות גז</button><button class="ae-tab" onclick="aeTab('tech',this)">טכנאים</button><button class="ae-tab" onclick="aeTab('backup',this)">גיבוי</button></div><div class="ae-body"><div id="ae-general" class="ae-pane active"><div class="ae-note">העריכה נפתחת רק לאחר כניסה לאזור הטכנאים עם הסיסמה.</div><div class="ae-grid"><div class="ae-field"><label>GREE</label><input id="aeNameGREE"></div><div class="ae-field"><label>PRIME</label><input id="aeNamePRIME"></div><div class="ae-field"><label>TOSHIBA</label><input id="aeNameTOSHIBA"></div></div><button class="ae-btn primary" onclick="aeSaveNames()">שמור שמות</button></div><div id="ae-gas" class="ae-pane"><div class="ae-grid"><div class="ae-field"><label>מותג</label><select id="aeBrand" onchange="aeLoadGas()"><option>GREE</option><option>PRIME</option><option>TOSHIBA</option></select></div><div class="ae-field"><label>סוג מערכת</label><select id="aeType" onchange="aeLoadGas()"><option>MINI</option><option>MODULAR</option></select></div></div><div class="ae-field"><label>דגמים, כל דגם בשורה</label><textarea id="aeModelList"></textarea></div><div class="ae-field"><label>אורכי צנרת ומקדמים בגרם למטר</label><textarea id="aeFactorList"></textarea></div><div class="ae-field"><label>מאיידים, מעבים ותוספות גז מתקדמות</label><textarea id="aeAdvanced"></textarea></div><button class="ae-btn primary" onclick="aeSaveGas()">שמור תוספות גז</button></div><div id="ae-tech" class="ae-pane"><div class="ae-note">לאחר הפעלת העריכה, בחר מותג באזור הטכנאים ולחץ ישירות על כותרת או טקסט כדי לשנות אותו. אפשר גם להוסיף מקטע חדש.</div><button class="ae-btn primary" onclick="aeStartTech()">הפעל עריכה באזור הטכנאים</button></div><div id="ae-backup" class="ae-pane"><div class="ae-note">השינויים נשמרים בדפדפן. כדאי להוריד גיבוי אחרי כל שינוי משמעותי.</div><div class="ae-actions"><button class="ae-btn primary" onclick="aeBackup()">⬇ הורד גיבוי</button><label class="ae-btn">⬆ טען גיבוי<input type="file" accept="application/json" hidden onchange="aeImport(this)"></label></div></div></div></div></div>
+
+<script>
+const AE_KEY='vrf-editor-v2';
+const AE_DEFAULT_MODELS={GREE:{MINI:['80','100','120','140','160','224','280','335'],MODULAR:Object.keys(greeFullData)},PRIME:{MINI:['PRIME 032','PRIME 04','PRIME 05','PRIME 06','PRIME 07','PRIME 08','PRIME 10','PRIME 12'],MODULAR:['MODULAR 08','MODULAR 10','MODULAR 12','MODULAR 14','MODULAR 16','MODULAR 18','MODULAR 20','MODULAR 22','MODULAR 24','MODULAR 26']},TOSHIBA:{MINI:['MCY-MHP0404','MCY-MHP0504','MCY-MHP0604','MCY-0806','MCY-1006','MCY-1004','MCY-1204','MCY-1206'],MODULAR:['SMMSU']}};
+function aeGet(){try{return JSON.parse(localStorage.getItem(AE_KEY)||'{}')}catch(e){return{}}}function aeSet(d){localStorage.setItem(AE_KEY,JSON.stringify(d));aeApply();alert('השינויים נשמרו')}
+function aeAuth(){document.getElementById('adminEditBtn')?.classList.toggle('show',localStorage.getItem('vrf-admin-auth')==='1')}
+const aeOldShow=showTechPortal;showTechPortal=function(){aeOldShow();aeAuth()};const aeOldLogout=techLogout;techLogout=function(){aeStopTech(false);aeOldLogout();aeAuth()};
+function aeModels(b,t){return aeGet().models?.[b+'_'+t]||AE_DEFAULT_MODELS[b][t]||[]}
+const aeOldInit=initModels;initModels=function(){if(!currentBrand)return;const type=document.getElementById('sysType').value,list=document.getElementById('modelList'),label=document.getElementById('modelLabel'),count=currentBrand==='GREE'&&type==='MODULAR'?4:1;list.innerHTML='';label.textContent=count>1?'בחר עד 4 מעבים:':'בחר דגם:';for(let i=1;i<=count;i++){const x=document.createElement('select');x.id='modelSelect'+i;x.style.marginBottom='8px';x.onchange=()=>{toggleUI();calculate()};x.innerHTML='<option value="">'+(count>1?'— מעבה '+i+' —':'— בחר דגם —')+'</option>';aeModels(currentBrand,type).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=currentBrand==='GREE'?'GMV-'+m:m;x.appendChild(o)});list.appendChild(x)}toggleUI();calculate()};
+function aeApply(){const d=aeGet(),n=d.names||{};[['cardGree','GREE'],['cardPrime','PRIME'],['cardToshiba','TOSHIBA']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.textContent=n[k]||k});document.querySelectorAll('.tech-brand-btn').forEach((e,i)=>e.textContent=n[['GREE','PRIME','TOSHIBA'][i]]||['GREE','PRIME','TOSHIBA'][i]);if(d.factors)Object.keys(d.factors).forEach(b=>Object.assign(pipeFactors[b],d.factors[b]));if(d.advanced){if(d.advanced.greeFullData){Object.keys(greeFullData).forEach(k=>delete greeFullData[k]);Object.assign(greeFullData,d.advanced.greeFullData)}[['TOSHIBA_TABLE2',TOSHIBA_TABLE2],['TOSHIBA_MODEL_FIXED',TOSHIBA_MODEL_FIXED],['TOSHIBA_MODEL_BONUS',TOSHIBA_MODEL_BONUS],['SMMSU_SYSTEM_BONUS',SMMSU_SYSTEM_BONUS],['SMMSU_STANDARD',SMMSU_STANDARD],['SMMSU_HE',SMMSU_HE],['SMMSU_DX',SMMSU_DX],['SMMSU_HOT_WATER',SMMSU_HOT_WATER]].forEach(([k,o])=>{if(d.advanced[k]){Object.keys(o).forEach(x=>delete o[x]);Object.assign(o,d.advanced[k])}})}if(d.tech)Object.keys(d.tech).forEach(b=>{const e=document.getElementById('tech-'+b.toLowerCase());if(e)e.innerHTML=d.tech[b]});aeAddTechTools()}
+function aeOpen(){document.getElementById('adminEditor').classList.add('open');aeFill()}function aeClose(){document.getElementById('adminEditor').classList.remove('open')}function aeTab(id,b){document.querySelectorAll('.ae-pane').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.ae-tab').forEach(x=>x.classList.remove('active'));document.getElementById('ae-'+id).classList.add('active');b.classList.add('active');if(id==='gas')aeLoadGas()}
+function aeFill(){const d=aeGet(),n=d.names||{};['GREE','PRIME','TOSHIBA'].forEach(k=>document.getElementById('aeName'+k).value=n[k]||k);aeLoadGas()}
+function aeSaveNames(){const d=aeGet();d.names={GREE:aeNameGREE.value.trim()||'GREE',PRIME:aeNamePRIME.value.trim()||'PRIME',TOSHIBA:aeNameTOSHIBA.value.trim()||'TOSHIBA'};aeSet(d)}
+function aeLoadGas(){const b=aeBrand.value,t=aeType.value,d=aeGet();aeModelList.value=aeModels(b,t).join('\n');aeFactorList.value=JSON.stringify(d.factors?.[b]||pipeFactors[b],null,2);let adv={};if(b==='GREE')adv={greeFullData};else if(b==='TOSHIBA')adv={TOSHIBA_TABLE2,TOSHIBA_MODEL_FIXED,TOSHIBA_MODEL_BONUS,SMMSU_SYSTEM_BONUS,SMMSU_STANDARD,SMMSU_HE,SMMSU_DX,SMMSU_HOT_WATER};aeAdvanced.value=JSON.stringify(d.advanced?Object.fromEntries(Object.entries(d.advanced).filter(([k])=>Object.keys(adv).includes(k))):adv,null,2)}
+function aeSaveGas(){try{const d=aeGet(),b=aeBrand.value,t=aeType.value;d.models=d.models||{};d.models[b+'_'+t]=aeModelList.value.split(/\n/).map(x=>x.trim()).filter(Boolean);d.factors=d.factors||{};d.factors[b]=JSON.parse(aeFactorList.value);const a=JSON.parse(aeAdvanced.value||'{}');d.advanced=Object.assign(d.advanced||{},a);aeSet(d);initModels()}catch(e){alert('יש שגיאה בנתוני JSON. לא נשמר דבר.')}}
+function aeAddTechTools(){['GREE','PRIME','TOSHIBA'].forEach(b=>{const r=document.getElementById('tech-'+b.toLowerCase());if(!r||r.querySelector('.tech-tools'))return;const t=document.createElement('div');t.className='tech-tools';t.innerHTML='<button class="ae-btn primary" onclick="aeAddSection(\''+b+'\')">+ הוסף מקטע</button><button class="ae-btn" onclick="aeStopTech(true)">שמור וסיים</button>';r.prepend(t)})}
+function aeStartTech(){aeAddTechTools();document.getElementById('techPortal').classList.add('tech-editing');document.querySelectorAll('#techPortal .tech-section-header span:first-child,#techPortal .tech-section-body').forEach(e=>e.contentEditable='true');aeClose();switchTab('tech',document.querySelector('[data-i18n-tab=tech]'))}
+function aeAddSection(b){const r=document.getElementById('tech-'+b.toLowerCase()),s=document.createElement('div');s.className='tech-section';s.innerHTML='<div class="tech-section-header"><span contenteditable="true">כותרת חדשה</span><span>▴</span></div><div class="tech-section-body open" contenteditable="true"><div class="tech-param"><span class="tech-param-code">קוד</span><span class="tech-param-text">תיאור חדש</span></div></div>';r.appendChild(s);s.scrollIntoView({behavior:'smooth'})}
+function aeStopTech(save){if(save){const d=aeGet();d.tech={};['GREE','PRIME','TOSHIBA'].forEach(b=>{const r=document.getElementById('tech-'+b.toLowerCase()).cloneNode(true);r.querySelectorAll('.tech-tools').forEach(x=>x.remove());r.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));d.tech[b]=r.innerHTML});localStorage.setItem(AE_KEY,JSON.stringify(d));alert('תוכן הטכנאים נשמר')}document.getElementById('techPortal')?.classList.remove('tech-editing');document.querySelectorAll('#techPortal [contenteditable]').forEach(x=>x.removeAttribute('contenteditable'))}
+function aeBackup(){const a=document.createElement('a'),blob=new Blob([JSON.stringify(aeGet(),null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='vrf-editor-backup.json';a.click();URL.revokeObjectURL(a.href)}function aeImport(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{JSON.parse(r.result);localStorage.setItem(AE_KEY,r.result);aeApply();aeFill();alert('הגיבוי שוחזר')}catch(e){alert('קובץ לא תקין')}};r.readAsText(f)}
+window.addEventListener('DOMContentLoaded',()=>{aeApply();aeAuth();aeAddTechTools()});
+</script>
+<script>
+// Full row-by-row editor for technician tables
+let trLastEditable=null;
+function trBtn(label,fn,cls=''){const b=document.createElement('button');b.type='button';b.className='trb '+cls;b.textContent=label;b.addEventListener('click',fn);return b}
+function trRememberSelection(){document.querySelectorAll('#techPortal [contenteditable=true]').forEach(e=>e.addEventListener('focus',()=>trLastEditable=e))}
+function trFormat(cmd,value=null){if(trLastEditable)trLastEditable.focus();document.execCommand(cmd,false,value)}
+function trCreateFormatBar(){if(document.querySelector('.tech-formatbar'))return;const bar=document.createElement('div');bar.className='tech-formatbar';bar.innerHTML='<b>עיצוב:</b><button type="button" class="trb" data-cmd="bold"><b>B</b></button><button type="button" class="trb" data-cmd="underline"><u>U</u></button><button type="button" class="trb" data-cmd="italic"><i>I</i></button><button type="button" class="trb" data-cmd="removeFormat">נקה עיצוב</button><button type="button" class="trb" data-cmd="justifyRight">יישור לימין</button><button type="button" class="trb" data-cmd="justifyCenter">מרכז</button>';bar.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>trFormat(b.dataset.cmd));document.querySelectorAll('#techPortal .tech-brand-content').forEach(r=>r.prepend(bar.cloneNode(true)));document.querySelectorAll('.tech-formatbar [data-cmd]').forEach(b=>b.onclick=()=>trFormat(b.dataset.cmd))}
+function trPrepareRow(row){if(row.querySelector(':scope > .tech-row-tools'))return;const code=row.querySelector('.tech-param-code'),text=row.querySelector('.tech-param-text');if(code)code.contentEditable='true';if(text)text.contentEditable='true';const tools=document.createElement('div');tools.className='tech-row-tools';const add=(label,fn,cls)=>tools.appendChild(trBtn(label,fn,cls));add('＋ שורה מתחת',()=>trAddRow(row));add('שכפל',()=>{const n=trCleanClone(row);row.after(n);trPrepareRow(n);trRememberSelection()});add('↑',()=>{const p=row.previousElementSibling;if(p?.classList.contains('tech-param'))p.before(row)});add('↓',()=>{const n=row.nextElementSibling;if(n?.classList.contains('tech-param'))n.after(row)});const sel=document.createElement('select');sel.innerHTML='<option value="">ללא הדגשה</option><option value="row-highlight">צהוב</option><option value="row-important">אדום</option><option value="row-info">כחול</option><option value="row-success">ירוק</option>';sel.value=['row-highlight','row-important','row-info','row-success'].find(c=>row.classList.contains(c))||'';sel.onchange=()=>{row.classList.remove('row-highlight','row-important','row-info','row-success');if(sel.value)row.classList.add(sel.value)};tools.appendChild(sel);add('מחק שורה',()=>{if(confirm('למחוק את השורה הזאת?'))row.remove()},'danger');tools.style.gridColumn='1 / -1';row.appendChild(tools)}
+function trCleanClone(row){const n=row.cloneNode(true);n.querySelectorAll('.tech-row-tools').forEach(x=>x.remove());n.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));return n}
+function trAddRow(after){const row=document.createElement('div');row.className='tech-param';row.innerHTML='<span class="tech-param-code">קוד חדש</span><span class="tech-param-text">תיאור חדש</span>';after.after(row);trPrepareRow(row);row.querySelector('.tech-param-code').focus()}
+function trPrepareSection(sec){const body=sec.querySelector('.tech-section-body'),head=sec.querySelector('.tech-section-header');if(head?.querySelector('span:first-child'))head.querySelector('span:first-child').contentEditable='true';if(!body||sec.querySelector(':scope > .tech-section-tools'))return;const tools=document.createElement('div');tools.className='tech-section-tools';tools.append(trBtn('＋ שורה ראשונה',()=>{const first=body.querySelector('.tech-param');if(first){const fake=document.createElement('div');body.prepend(fake);trAddRow(fake);fake.remove()}else{const r=document.createElement('div');r.className='tech-param';r.innerHTML='<span class="tech-param-code">קוד חדש</span><span class="tech-param-text">תיאור חדש</span>';body.appendChild(r);trPrepareRow(r)}}),trBtn('שכפל טבלה',()=>{const n=sec.cloneNode(true);n.querySelectorAll('.tech-row-tools,.tech-section-tools').forEach(x=>x.remove());sec.after(n);trPrepareSection(n);n.querySelectorAll('.tech-param').forEach(trPrepareRow)}),trBtn('↑ טבלה',()=>{const p=sec.previousElementSibling;if(p?.classList.contains('tech-section'))p.before(sec)}),trBtn('↓ טבלה',()=>{const n=sec.nextElementSibling;if(n?.classList.contains('tech-section'))n.after(sec)}),trBtn('מחק טבלה',()=>{if(confirm('למחוק את כל הטבלה?'))sec.remove()},'danger'));sec.insertBefore(tools,body)}
+function trEnableFullEditor(){trCreateFormatBar();document.querySelectorAll('#techPortal .tech-section').forEach(sec=>{trPrepareSection(sec);sec.querySelectorAll('.tech-param').forEach(trPrepareRow)});trRememberSelection()}
+const trOldStart=aeStartTech;aeStartTech=function(){trOldStart();trEnableFullEditor()};
+const trOldAddSection=aeAddSection;aeAddSection=function(b){trOldAddSection(b);const root=document.getElementById('tech-'+b.toLowerCase());const sec=root.querySelector('.tech-section:last-child');trPrepareSection(sec);sec.querySelectorAll('.tech-param').forEach(trPrepareRow);trRememberSelection()};
+const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySelectorAll('#techPortal .tech-row-tools,#techPortal .tech-section-tools,#techPortal .tech-formatbar').forEach(x=>x.remove())}trOldStop(save)};
+</script>
+
+<script>
+// ===========================
+// AI EXPERT — לוגיקה (הנתונים נמצאים ב-AI_EXPERT_CONFIG בראש הקובץ)
+// ===========================
+(function(){
+    var LS_KEY = 'vrf-ai-expert-v2';
+    var state = { brand: null, model: null, edit: false, draft: null, msg: '' };
+
+    function isAdmin(){ return localStorage.getItem('vrf-admin-auth') === '1'; }
+    function fileRows(){ return (AI_EXPERT_CONFIG.models || []).map(function(x){ return { brand: x.brand, model: x.model, url: x.url || '' }; }); }
+    function fileSig(){ return JSON.stringify(fileRows()); }
+
+    // טיוטה שמורה בדפדפן (מנהל בלבד). אם הקובץ באתר עודכן מאז השמירה — הטיוטה מתבטלת והקובץ גובר.
+    function readStore(){
+        try {
+            var o = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+            if (o && Array.isArray(o.rows) && o.base === fileSig()) return o.rows;
+            if (o) return null;
+            var d = (typeof aeGet === 'function') ? aeGet() : {};          // תאימות לגרסה קודמת
+            return Array.isArray(d.aiExpert) ? d.aiExpert : null;
+        } catch(e){ return null; }
+    }
+    function saveRows(r){
+        var o = JSON.stringify({ rows: r, base: fileSig(), saved: new Date().toISOString() });
+        localStorage.setItem(LS_KEY, o);
+        return localStorage.getItem(LS_KEY) === o;   // אימות שהכתיבה הצליחה
+    }
+    function clearStore(){
+        localStorage.removeItem(LS_KEY);
+        try { var d = aeGet(); delete d.aiExpert; localStorage.setItem(AE_KEY, JSON.stringify(d)); } catch(e){}
+    }
+
+    function canon(b){
+        var list = AI_EXPERT_CONFIG.brands || [], k = String(b).trim().toLowerCase();
+        for (var i = 0; i < list.length; i++) if (list[i].toLowerCase() === k) return list[i];
+        return String(b).trim();
+    }
+    function rows(){
+        var r = (isAdmin() && readStore()) || fileRows();
+        return r.filter(function(x){ return x && x.brand && x.model; })
+                .map(function(x){ return { brand: canon(x.brand), model: String(x.model).trim(), url: (x.url || '').trim() }; });
+    }
+    function brandList(){
+        var list = (AI_EXPERT_CONFIG.brands || []).slice();
+        rows().forEach(function(r){ if (list.indexOf(r.brand) === -1) list.push(r.brand); });
+        return list;
+    }
+    function isValidUrl(u){ return typeof u === 'string' && /^https:\/\//i.test(u.trim()); }
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function btn(cls, text, fn){ var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+    function brandClass(b){ var k = String(b).toLowerCase(); return ['gree','prime','toshiba'].indexOf(k) > -1 ? 'b-' + k : ''; }
+
+    // ---------- בניית קובץ index.html מעודכן להורדה ----------
+    function modelsCode(r){
+        return '[\n' + r.map(function(x){
+            return '        { brand: ' + JSON.stringify(x.brand) + ', model: ' + JSON.stringify(x.model) + ', url: ' + JSON.stringify(x.url || '') + ' },';
+        }).join('\n') + '\n    ]';
+    }
+    function downloadFile(name, text){
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'text/html;charset=utf-8' }));
+        a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    }
+    function downloadUpdated(r){
+        var url = location.href.split('#')[0].split('?')[0];
+        return fetch(url, { cache: 'no-store' }).then(function(res){ return res.text(); }).then(function(txt){
+            var re = /\/\*AI_MODELS_START\*\/[\s\S]*?\/\*AI_MODELS_END\*\//;
+            if (!re.test(txt)) throw new Error('markers');
+            downloadFile('index.html', txt.replace(re, function(){ return '/*AI_MODELS_START*/ ' + modelsCode(r) + ' /*AI_MODELS_END*/'; }));
+            return true;
+        });
+    }
+    function copyCode(r){
+        var code = r.map(function(x){ return '        { brand: ' + JSON.stringify(x.brand) + ', model: ' + JSON.stringify(x.model) + ', url: ' + JSON.stringify(x.url || '') + ' },'; }).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(code).then(function(){ return true; }, function(){ return false; });
+        return Promise.resolve(false);
+    }
+
+    // ---------- מסך עריכה (מנהל) ----------
+    function renderEditor(body){
+        if (!state.draft) state.draft = rows();
+        var draft = state.draft;
+        body.appendChild(el('div', 'section-label', '✏️ עריכת מומחה AI — מותג, דגם וקישור'));
+        var dl = document.createElement('datalist'); dl.id = 'aiBrandsDl';
+        brandList().forEach(function(b){ var o = document.createElement('option'); o.value = b; dl.appendChild(o); });
+        body.appendChild(dl);
+
+        var wrap = el('div', 'ai-ed-list');
+        draft.forEach(function(r, i){
+            var row = el('div', 'ai-ed-row');
+            var inB = el('input'); inB.setAttribute('list', 'aiBrandsDl'); inB.placeholder = 'מותג'; inB.value = r.brand;
+            inB.addEventListener('input', function(){ r.brand = inB.value; });
+            var inM = el('input'); inM.placeholder = 'דגם מעבה'; inM.value = r.model;
+            inM.addEventListener('input', function(){ r.model = inM.value; });
+            var inU = el('input'); inU.placeholder = 'https://notebooklm.google.com/notebook/...'; inU.value = r.url; inU.dir = 'ltr'; inU.type = 'url';
+            inU.addEventListener('input', function(){ r.url = inU.value; });
+            var del = btn('ai-back ai-del', '🗑', function(){ draft.splice(i, 1); render(); });
+            del.setAttribute('aria-label', 'מחק שורה');
+            row.appendChild(inB); row.appendChild(inM); row.appendChild(inU); row.appendChild(del);
+            wrap.appendChild(row);
+        });
+        if (!draft.length) wrap.appendChild(el('div', 'ai-empty', 'אין דגמים. לחץ "הוסף דגם".'));
+        body.appendChild(wrap);
+
+        body.appendChild(btn('ai-back', '➕ הוסף דגם', function(){ draft.push({ brand: state.brand || '', model: '', url: '' }); render(); }));
+
+        var acts = el('div', 'ai-ed-actions');
+        acts.appendChild(btn('ai-open-btn', '💾 שמור', function(){
+            var clean = [], seen = {};
+            for (var i = 0; i < draft.length; i++) {
+                var r = draft[i];
+                if (!String(r.brand).trim() && !String(r.model).trim() && !String(r.url).trim()) continue;
+                if (!String(r.brand).trim() || !String(r.model).trim()) { alert('בשורה ' + (i + 1) + ' חסר מותג או דגם.'); return; }
+                if (r.url && !isValidUrl(r.url)) { alert('הקישור בשורה ' + (i + 1) + ' חייב להתחיל ב-https://'); return; }
+                var k = canon(r.brand).toLowerCase() + '|' + r.model.trim().toLowerCase();
+                if (seen[k]) { alert('הדגם "' + r.model + '" מופיע פעמיים באותו מותג.'); return; }
+                seen[k] = 1;
+                clean.push({ brand: canon(r.brand), model: r.model.trim(), url: (r.url || '').trim() });
+            }
+            var ok = false; try { ok = saveRows(clean); } catch(e){}
+            if (!ok) { alert('השמירה בדפדפן נכשלה (ייתכן שהאחסון חסום או במצב גלישה פרטית). השתמש ב"הורד index.html מעודכן".'); return; }
+            state.edit = false; state.draft = null; state.brand = null; state.model = null;
+            state.msg = '✅ נשמר בדפדפן הזה. כדי שכל הטכנאים יראו — לחץ "הורד index.html מעודכן" והחלף את הקובץ ב-GitHub.';
+            render();
+        }));
+        acts.appendChild(btn('ai-back', '⬇️ הורד index.html מעודכן', function(){
+            var r = draft.filter(function(x){ return String(x.brand).trim() && String(x.model).trim(); })
+                         .map(function(x){ return { brand: canon(x.brand), model: x.model.trim(), url: (x.url || '').trim() }; });
+            downloadUpdated(r).catch(function(){
+                copyCode(r).then(function(copied){
+                    alert('לא ניתן להוריד אוטומטית (נפתח מקובץ מקומי?). ' + (copied ? 'הקוד של טבלת הדגמים הועתק — הדבק אותו בין /*AI_MODELS_START*/ ל-/*AI_MODELS_END*/ בקובץ index.html.' : 'פתח את האתר מהכתובת שלו ב-GitHub ונסה שוב.'));
+                });
+            });
+        }));
+        acts.appendChild(btn('ai-back', '↩️ ביטול', function(){ state.edit = false; state.draft = null; render(); }));
+        acts.appendChild(btn('ai-back', '⟲ אפס לנתוני הקובץ', function(){
+            if (!confirm('למחוק את השינויים השמורים בדפדפן ולחזור לנתונים שבקובץ?')) return;
+            clearStore(); state.edit = false; state.draft = null; state.msg = 'אופס לנתוני הקובץ.'; render();
+        }));
+        body.appendChild(acts);
+    }
+
+    // ---------- תצוגה ----------
+    function render(){
+        var d = document.getElementById('aiDisclaimer');
+        if (d) d.textContent = AI_EXPERT_CONFIG.disclaimer;
+        var body = document.getElementById('aiBody');
+        if (!body) return;
+        body.innerHTML = '';
+        if (!isAdmin()) { state.edit = false; state.draft = null; }
+
+        if (isAdmin()) {
+            var bar = el('div', 'ai-admin-bar');
+            bar.appendChild(el('span', '', '🔑 מצב מנהל'));
+            if (!state.edit) bar.appendChild(btn('ai-back', '✏️ עריכת מומחה AI', function(){ state.edit = true; state.draft = null; state.msg = ''; render(); }));
+            body.appendChild(bar);
+            if (state.msg) body.appendChild(el('div', 'ai-status', state.msg));
+        }
+        if (state.edit) { renderEditor(body); return; }
+
+        if (!state.brand) {
+            body.appendChild(el('div', 'section-label', 'בחר מותג'));
+            var grid = el('div', 'ai-brand-grid');
+            brandList().forEach(function(b){
+                grid.appendChild(btn('ai-brand-btn ' + brandClass(b), b, function(){ state.brand = b; state.model = null; render(); }));
+            });
+            body.appendChild(grid);
+            return;
+        }
+
+        var crumbs = el('div', 'ai-crumbs');
+        crumbs.appendChild(btn('ai-back', '→ חזרה', function(){ if (state.model) state.model = null; else state.brand = null; render(); }));
+        crumbs.appendChild(el('span', '', state.brand + (state.model ? ' › ' + state.model.model : '')));
+        body.appendChild(crumbs);
+
+        if (!state.model) {
+            body.appendChild(el('div', 'section-label', 'בחר דגם מעבה'));
+            var models = rows().filter(function(r){ return r.brand === state.brand; });
+            if (!models.length) { body.appendChild(el('div', 'ai-empty', 'עדיין לא הוגדרו דגמים למותג זה.')); return; }
+            var list = el('div', 'ai-model-list');
+            models.forEach(function(m){
+                var b = btn('ai-model-btn', '', function(){ state.model = m; render(); });
+                b.appendChild(el('span', '', m.model)); b.appendChild(el('span', '', '‹'));
+                list.appendChild(b);
+            });
+            body.appendChild(list);
+            return;
+        }
+
+        var m = state.model, ok = isValidUrl(m.url);
+        var card = el('div', 'ai-link-card');
+        card.appendChild(el('div', 'ai-lc-model', '\uD83E\uDD16 ' + m.model));
+        card.appendChild(el('div', 'ai-lc-hint', AI_EXPERT_CONFIG.linkHint));
+        var a = el('a', 'ai-open-btn' + (ok ? '' : ' disabled'), ok ? 'פתח את עוזר ה-AI ↗' : 'הקישור טרם הוגדר');
+        if (ok) { a.href = m.url.trim(); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        card.appendChild(a);
+        if (ok) card.appendChild(el('div', 'ai-lc-warn', 'הקישור נפתח בחלון חדש (NotebookLM). ייתכן שתידרש כניסה עם חשבון Google.'));
+        body.appendChild(card);
+    }
+
+    function rerender(){ if (document.getElementById('page-ai')) render(); }
+    if (typeof showTechPortal === 'function') { var _s = showTechPortal; showTechPortal = function(){ _s.apply(this, arguments); state.msg = ''; rerender(); }; }
+    if (typeof techLogout === 'function') { var _l = techLogout; techLogout = function(){ _l.apply(this, arguments); state.brand = null; state.model = null; state.edit = false; state.draft = null; state.msg = ''; rerender(); }; }
+
+    // כניסה לקטגוריה: מתחילים משלב המותג, אבל לא מאבדים טיוטת עריכה פתוחה
+    var oldSwitch = switchTab;
+    switchTab = function(id, b){
+        oldSwitch(id, b);
+        if (id === 'ai') { state.brand = null; state.model = null; render(); }
+    };
+
+    if (typeof TRANSLATIONS !== 'undefined') {
+        if (TRANSLATIONS.he) TRANSLATIONS.he.tab_ai = '\uD83E\uDD16 מומחה AI';
+        if (TRANSLATIONS.en) TRANSLATIONS.en.tab_ai = '\uD83E\uDD16 AI Expert';
+        if (TRANSLATIONS.ar) TRANSLATIONS.ar.tab_ai = '\uD83E\uDD16 خبير AI';
+    }
+
+    // לשונית ב"עריכת האתר" שמעבירה למסך העריכה
+    function injectEditorTab(){
+        var tabs = document.querySelector('.ae-tabs'), pane = document.querySelector('.ae-body');
+        if (!tabs || !pane || document.getElementById('ae-ai')) return;
+        var tb = el('button', 'ae-tab', 'מומחה AI'); tb.type = 'button';
+        var p = el('div', 'ae-pane'); p.id = 'ae-ai';
+        p.appendChild(el('div', 'ae-note', 'עריכת מותגים, דגמים וקישורים של מומחה AI נעשית במסך העריכה בלשונית "מומחה AI".'));
+        p.appendChild(btn('ae-btn primary', 'פתח מסך עריכה', function(){
+            aeClose();
+            var t = document.querySelector('.tab-btn[data-i18n-tab="ai"]');
+            switchTab('ai', t); state.edit = true; state.draft = null; render();
+        }));
+        pane.appendChild(p);
+        tb.addEventListener('click', function(){ aeTab('ai', tb); });
+        var backupTab = Array.prototype.find.call(tabs.children, function(x){ return /גיבוי/.test(x.textContent); });
+        tabs.insertBefore(tb, backupTab || null);
+    }
+    window.addEventListener('DOMContentLoaded', injectEditorTab);
+    if (document.readyState !== 'loading') injectEditorTab();
+})();
+</script>
 </body>
 </html>
