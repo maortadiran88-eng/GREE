@@ -778,6 +778,9 @@ const AI_EXPERT_CONFIG = {
     // הנחיה שמוצגת ליד כפתור הקישור
     linkHint: 'לחץ לפתיחת עוזר ה-AI של הדגם ושאל את שאלתך',
 
+    // סיסמת כניסה לקטגוריית מומחה AI (לא תלוי באותיות גדולות/קטנות)
+    password: 'AI',
+
     // סדר הצגת המותגים
     brands: ['GREE', 'TOSHIBA', 'PRIME'],
 
@@ -1481,11 +1484,28 @@ const AI_EXPERT_CONFIG = {
      PAGE: AI EXPERT
 ================================= -->
 <div class="page" id="page-ai">
-    <div class="ai-disclaimer" role="note">
-        <span class="ai-d-icon">⚠️</span>
-        <p id="aiDisclaimer"></p>
+    <!-- מסך נעילה -->
+    <div id="aiLock">
+        <div class="tech-lock">
+            <div class="lock-icon">🔐</div>
+            <h2>מומחה AI</h2>
+            <p>הזן סיסמה לכניסה</p>
+            <input type="password" id="aiPassword" placeholder="••••••••••" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <button class="btn-login" type="button" id="aiLoginBtn">כניסה</button>
+            <div id="aiLockError" style="margin-top:10px;font-size:12px;color:var(--red);display:none;">סיסמה שגויה</div>
+        </div>
     </div>
-    <div id="aiBody"></div>
+    <!-- תוכן (מוצג רק אחרי סיסמה) -->
+    <div id="aiContent" class="hidden">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <button class="btn-logout" type="button" id="aiLogoutBtn">יציאה</button>
+        </div>
+        <div class="ai-disclaimer" role="note">
+            <span class="ai-d-icon">⚠️</span>
+            <p id="aiDisclaimer"></p>
+        </div>
+        <div id="aiBody"></div>
+    </div>
 </div>
 
 <!-- ==============================
@@ -2711,6 +2731,41 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
     var state = { brand: null, model: null, edit: false, draft: null, msg: '' };
 
     function isAdmin(){ return localStorage.getItem('vrf-admin-auth') === '1'; }
+
+    // ---------- נעילת סיסמה ----------
+    var AUTH_KEY = 'vrf-ai-auth';
+    function isUnlocked(){
+        if (isAdmin()) return true;                       // מנהל שנכנס באזור הטכנאים לא צריך להקליד שוב
+        try { return sessionStorage.getItem(AUTH_KEY) === '1'; } catch(e){ return false; }
+    }
+    function applyLock(){
+        var open = isUnlocked();
+        var lock = document.getElementById('aiLock'), content = document.getElementById('aiContent');
+        if (lock) lock.style.display = open ? 'none' : 'block';
+        if (content) content.classList.toggle('hidden', !open);
+        var lo = document.getElementById('aiLogoutBtn');
+        if (lo) lo.style.display = isAdmin() ? 'none' : '';
+        if (open) render();
+    }
+    function tryLogin(){
+        var inp = document.getElementById('aiPassword'), err = document.getElementById('aiLockError');
+        var typed = (inp.value || '').trim().toLowerCase();
+        var pw = String(AI_EXPERT_CONFIG.password == null ? '' : AI_EXPERT_CONFIG.password).trim().toLowerCase();
+        if (pw && typed === pw) {
+            try { sessionStorage.setItem(AUTH_KEY, '1'); } catch(e){}
+            inp.value = ''; err.style.display = 'none';
+            state.brand = null; state.model = null; state.edit = false; state.draft = null; state.msg = '';
+            applyLock();
+        } else {
+            err.style.display = 'block'; inp.value = ''; inp.focus();
+        }
+    }
+    function lockAgain(){
+        try { sessionStorage.removeItem(AUTH_KEY); } catch(e){}
+        state.brand = null; state.model = null; state.edit = false; state.draft = null; state.msg = '';
+        applyLock();
+    }
+
     function fileRows(){ return (AI_EXPERT_CONFIG.models || []).map(function(x){ return { brand: x.brand, model: x.model, url: x.url || '' }; }); }
     function fileSig(){ return JSON.stringify(fileRows()); }
 
@@ -2766,14 +2821,56 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
         a.download = name; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
     }
+    // מחליף את טבלת הדגמים בטקסט של index.html. עובד גם על קובץ עם סימונים וגם על גרסה ישנה יותר.
+    function buildFromSource(txt, r){
+        var code = modelsCode(r);
+        var re = /\/\*AI_MODELS_START\*\/[\s\S]*?\/\*AI_MODELS_END\*\//;
+        if (re.test(txt)) return txt.replace(re, function(){ return '/*AI_MODELS_START*/ ' + code + ' /*AI_MODELS_END*/'; });
+        var cfg = txt.indexOf('const AI_EXPERT_CONFIG');
+        if (cfg < 0) return null;
+        var m = /models\s*:\s*\[/.exec(txt.slice(cfg));
+        if (!m) return null;
+        var start = cfg + m.index + m[0].length - 1, depth = 0, end = -1;
+        for (var i = start; i < txt.length; i++) {
+            var ch = txt[i];
+            if (ch === '[') depth++;
+            else if (ch === ']') { depth--; if (depth === 0) { end = i; break; } }
+        }
+        if (end < 0) return null;
+        return txt.slice(0, start) + '/*AI_MODELS_START*/ ' + code + ' /*AI_MODELS_END*/' + txt.slice(end + 1);
+    }
+    // ניסיון אוטומטי: קורא את האתר מהכתובת שלו (עובד רק כשהאתר פתוח מכתובת http/https)
     function downloadUpdated(r){
+        if (!/^https?:$/.test(location.protocol)) return Promise.reject(new Error('local'));
         var url = location.href.split('#')[0].split('?')[0];
-        return fetch(url, { cache: 'no-store' }).then(function(res){ return res.text(); }).then(function(txt){
-            var re = /\/\*AI_MODELS_START\*\/[\s\S]*?\/\*AI_MODELS_END\*\//;
-            if (!re.test(txt)) throw new Error('markers');
-            downloadFile('index.html', txt.replace(re, function(){ return '/*AI_MODELS_START*/ ' + modelsCode(r) + ' /*AI_MODELS_END*/'; }));
+        return fetch(url, { cache: 'no-store' }).then(function(res){
+            if (!res.ok) throw new Error('http');
+            return res.text();
+        }).then(function(txt){
+            var out = buildFromSource(txt, r);
+            if (!out) throw new Error('markers');
+            downloadFile('index.html', out);
             return true;
         });
+    }
+    // דרך בטוחה שעובדת תמיד: המנהל בוחר את קובץ index.html מהמחשב, והאתר מעדכן אותו
+    function updateFromPickedFile(r, setStatus){
+        var inp = document.createElement('input');
+        inp.type = 'file'; inp.accept = '.html,.htm,text/html';
+        inp.addEventListener('change', function(){
+            var f = inp.files && inp.files[0];
+            if (!f) return;
+            var rd = new FileReader();
+            rd.onload = function(){
+                var out = buildFromSource(String(rd.result), r);
+                if (!out) { setStatus('❌ הקובץ שנבחר אינו index.html של האתר (לא נמצאה טבלת מומחה AI). בחר את הקובץ הנכון.', true); return; }
+                downloadFile('index.html', out);
+                setStatus('✅ הורד קובץ index.html מעודכן. החלף אותו ב-GitHub.', false);
+            };
+            rd.onerror = function(){ setStatus('❌ לא ניתן לקרוא את הקובץ.', true); };
+            rd.readAsText(f, 'utf-8');
+        });
+        inp.click();
     }
     function copyCode(r){
         var code = r.map(function(x){ return '        { brand: ' + JSON.stringify(x.brand) + ', model: ' + JSON.stringify(x.model) + ', url: ' + JSON.stringify(x.url || '') + ' },'; }).join('\n');
@@ -2828,12 +2925,22 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
             state.msg = '✅ נשמר בדפדפן הזה. כדי שכל הטכנאים יראו — לחץ "הורד index.html מעודכן" והחלף את הקובץ ב-GitHub.';
             render();
         }));
-        acts.appendChild(btn('ai-back', '⬇️ הורד index.html מעודכן', function(){
-            var r = draft.filter(function(x){ return String(x.brand).trim() && String(x.model).trim(); })
-                         .map(function(x){ return { brand: canon(x.brand), model: x.model.trim(), url: (x.url || '').trim() }; });
-            downloadUpdated(r).catch(function(){
+        var dlStatus = el('div', 'ai-status ai-dl-status'); dlStatus.style.display = 'none';
+        function setStatus(msg, isErr){
+            dlStatus.style.display = 'block'; dlStatus.textContent = msg;
+            dlStatus.style.background = isErr ? 'rgba(220,53,69,0.12)' : 'rgba(46,160,67,0.12)';
+            dlStatus.style.borderColor = isErr ? 'rgba(220,53,69,0.5)' : 'rgba(46,160,67,0.5)';
+        }
+        function currentRows(){
+            return draft.filter(function(x){ return String(x.brand).trim() && String(x.model).trim(); })
+                        .map(function(x){ return { brand: canon(x.brand), model: x.model.trim(), url: (x.url || '').trim() }; });
+        }
+        acts.appendChild(btn('ai-back', '📂 עדכן מקובץ index.html שבחרתי (מומלץ)', function(){ updateFromPickedFile(currentRows(), setStatus); }));
+        acts.appendChild(btn('ai-back', '⬇️ הורדה אוטומטית (כשהאתר פתוח מכתובת)', function(){
+            var r = currentRows();
+            downloadUpdated(r).then(function(){ setStatus('✅ הורד קובץ index.html מעודכן. החלף אותו ב-GitHub.', false); }).catch(function(){
                 copyCode(r).then(function(copied){
-                    alert('לא ניתן להוריד אוטומטית (נפתח מקובץ מקומי?). ' + (copied ? 'הקוד של טבלת הדגמים הועתק — הדבק אותו בין /*AI_MODELS_START*/ ל-/*AI_MODELS_END*/ בקובץ index.html.' : 'פתח את האתר מהכתובת שלו ב-GitHub ונסה שוב.'));
+                    setStatus('לא ניתן להוריד אוטומטית כי האתר נפתח מקובץ מקומי. לחץ על "📂 עדכן מקובץ index.html שבחרתי" ובחר את הקובץ מהמחשב.' + (copied ? ' (קוד הדגמים גם הועתק ללוח.)' : ''), true);
                 });
             });
         }));
@@ -2843,6 +2950,7 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
             clearStore(); state.edit = false; state.draft = null; state.msg = 'אופס לנתוני הקובץ.'; render();
         }));
         body.appendChild(acts);
+        body.appendChild(dlStatus);
     }
 
     // ---------- תצוגה ----------
@@ -2903,7 +3011,7 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
         body.appendChild(card);
     }
 
-    function rerender(){ if (document.getElementById('page-ai')) render(); }
+    function rerender(){ if (document.getElementById('page-ai')) applyLock(); }
     if (typeof showTechPortal === 'function') { var _s = showTechPortal; showTechPortal = function(){ _s.apply(this, arguments); state.msg = ''; rerender(); }; }
     if (typeof techLogout === 'function') { var _l = techLogout; techLogout = function(){ _l.apply(this, arguments); state.brand = null; state.model = null; state.edit = false; state.draft = null; state.msg = ''; rerender(); }; }
 
@@ -2911,7 +3019,7 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
     var oldSwitch = switchTab;
     switchTab = function(id, b){
         oldSwitch(id, b);
-        if (id === 'ai') { state.brand = null; state.model = null; render(); }
+        if (id === 'ai') { state.brand = null; state.model = null; applyLock(); }
     };
 
     if (typeof TRANSLATIONS !== 'undefined') {
@@ -2937,8 +3045,15 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
         var backupTab = Array.prototype.find.call(tabs.children, function(x){ return /גיבוי/.test(x.textContent); });
         tabs.insertBefore(tb, backupTab || null);
     }
-    window.addEventListener('DOMContentLoaded', injectEditorTab);
-    if (document.readyState !== 'loading') injectEditorTab();
+    function wireLock(){
+        var b = document.getElementById('aiLoginBtn'), i = document.getElementById('aiPassword'), o = document.getElementById('aiLogoutBtn');
+        if (b && !b._w) { b._w = 1; b.addEventListener('click', tryLogin); }
+        if (i && !i._w) { i._w = 1; i.addEventListener('keydown', function(e){ if (e.key === 'Enter') tryLogin(); }); }
+        if (o && !o._w) { o._w = 1; o.addEventListener('click', lockAgain); }
+        applyLock();
+    }
+    window.addEventListener('DOMContentLoaded', function(){ injectEditorTab(); wireLock(); });
+    if (document.readyState !== 'loading') { injectEditorTab(); wireLock(); }
 })();
 </script>
 </body>
