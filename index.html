@@ -758,6 +758,27 @@
 .ai-ed-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ai-ed-actions .ai-open-btn{width:auto;flex:1 1 100%}
 .ai-status{padding:10px 12px;margin-bottom:12px;border-radius:var(--radius-sm);background:rgba(46,160,67,0.12);border:1.5px solid rgba(46,160,67,0.5);font-size:13px;line-height:1.6;font-weight:600}
+
+/* Mobile navigation: show all categories without horizontal scrolling */
+@media (max-width: 600px) {
+  .tab-bar {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    overflow-x: visible !important;
+  }
+  .tab-btn {
+    min-width: 0;
+    width: 100%;
+    padding: 9px 3px;
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+    border-bottom-width: 3px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1244,7 +1265,7 @@ const AI_EXPERT_CONFIG = {
                         </div>
                         <div style="display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);">
                             <span style="background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
-                            <span style="font-size:14px;color:var(--text);">לחץ על כפתור <strong style="background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;">SLEEP</strong> — <strong style="background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;">3 פעמים</strong></span>
+                            <span style="font-size:14px;color:var(--text);">לחץ על כפתור <strong style="background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;">SLEEP</strong> — <strong style="background:rgba(255,193,7,0.3);padding:1px 4px;border-radius:3px;">4 פעמים</strong></span>
                         </div>
                         <div style="display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);">
                             <span style="background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
@@ -1890,11 +1911,23 @@ const greeFullData = {
     "1010": { "50-70":[0,2],   "70-90":[3,4],     "90-105":[5,7],   "105-135":[7,8]   }
 };
 
+// GREE Heat Recovery refrigerant charging amount B (kg)
+const GREE_HR_DATA = {
+ "224":{"50-70":[0,.5],"70-90":[.5,1],"90-105":[1,2],"105-135":[2,3.5]},"280":{"50-70":[0,1],"70-90":[1,1],"90-105":[1,2],"105-135":[2,4]},"335":{"50-70":[0,1],"70-90":[1,1],"90-105":[1,2],"105-135":[2,4]},"400":{"50-70":[0,1],"70-90":[2,2],"90-105":[2,4],"105-135":[3,5]},"450":{"50-70":[0,1],"70-90":[2,2],"90-105":[2,4],"105-135":[3,5]},"504":{"50-70":[0,1],"70-90":[2,3],"90-105":[3,5],"105-135":[4,6]},"560":{"50-70":[0,1],"70-90":[2,3],"90-105":[3,5],"105-135":[4,6]},"615":{"50-70":[0,1.5],"70-90":[2,3.5],"90-105":[3.5,5],"105-135":[4,6]} };
+const GREE_GMV9_DATA = {
+ "400":{"50-70":[0,0],"70-90":[.5,1.5],"90-105":[1.5,2],"105-135":[2,2.5]},
+ "450":{"50-70":[0,0],"70-90":[.5,1.5],"90-105":[1.5,2],"105-135":[2,2.5]},
+ "504":{"50-70":[0,1],"70-90":[2,3],"90-105":[3,4],"105-135":[4,5]},
+ "560":{"50-70":[0,1],"70-90":[2,3],"90-105":[3,4],"105-135":[4,5]},
+ "615":{"50-70":[0,1.5],"70-90":[2,3.5],"90-105":[3.5,5],"105-135":[4,6]} };
 const brandColors = { GREE: '#003399', PRIME: '#ff6600', TOSHIBA: '#e4002b' };
 
 function selectBrand(brand) {
     currentBrand = brand;
     document.getElementById('calculatorBody').classList.remove('hidden');
+    const sys=document.getElementById('sysType');
+    ['HEAT_RECOVERY','GMV9_FLEX'].forEach(v=>{const o=sys.querySelector(`option[value="${v}"]`);if(o)o.remove();});
+    if(brand==='GREE'){ [['HEAT_RECOVERY','HEAT RECOVERY — GMV6'],['GMV9_FLEX','GMV9 - FLEX']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sys.appendChild(o);}); }
     document.getElementById('cardGree').className    = 'brand-card' + (brand==='GREE'    ? ' active-gree'    : '');
     document.getElementById('cardPrime').className   = 'brand-card' + (brand==='PRIME'   ? ' active-prime'   : '');
     document.getElementById('cardToshiba').className = 'brand-card' + (brand==='TOSHIBA' ? ' active-toshiba' : '');
@@ -1923,7 +1956,7 @@ function initModels() {
     const label = document.getElementById('modelLabel');
     list.innerHTML = '';
 
-    const count = (currentBrand === 'GREE' && type === 'MODULAR') ? 4 : 1;
+    const count = (currentBrand === 'GREE' && ['MODULAR','HEAT_RECOVERY','GMV9_FLEX'].includes(type)) ? 4 : 1;
     label.innerText = count > 1 ? 'בחר עד 4 מעבים:' : 'בחר דגם:';
 
     for (let i = 1; i <= count; i++) {
@@ -1950,7 +1983,7 @@ function initModels() {
         } else {
             models = type === 'MINI'
                 ? ['80','100','120','140','160','224','280','335']
-                : Object.keys(greeFullData);
+                : (type === 'HEAT_RECOVERY' ? Object.keys(GREE_HR_DATA) : type === 'GMV9_FLEX' ? Object.keys(GREE_GMV9_DATA) : Object.keys(greeFullData));
         }
 
         models.forEach(m => {
@@ -2047,6 +2080,10 @@ function calculate() {
             if (type === 'MINI') {
                 const small = ['80','100','120','140','160'];
                 if (small.includes(model) && units > 2) totalG += (units - 2) * 300;
+            } else if (type === 'HEAT_RECOVERY' && ratio && GREE_HR_DATA[model]) {
+                totalG += GREE_HR_DATA[model][ratio][units >= 4 ? 1 : 0] * 1000;
+            } else if (type === 'GMV9_FLEX' && ratio && GREE_GMV9_DATA[model]) {
+                totalG += GREE_GMV9_DATA[model][ratio][units >= 4 ? 1 : 0] * 1000;
             } else if (ratio && greeFullData[model]) {
                 totalG += greeFullData[model][ratio][units >= 4 ? 1 : 0] * 1000;
             }
@@ -2693,7 +2730,7 @@ function aeGet(){try{return JSON.parse(localStorage.getItem(AE_KEY)||'{}')}catch
 function aeAuth(){document.getElementById('adminEditBtn')?.classList.toggle('show',localStorage.getItem('vrf-admin-auth')==='1')}
 const aeOldShow=showTechPortal;showTechPortal=function(){aeOldShow();aeAuth()};const aeOldLogout=techLogout;techLogout=function(){aeStopTech(false);aeOldLogout();aeAuth()};
 function aeModels(b,t){return aeGet().models?.[b+'_'+t]||AE_DEFAULT_MODELS[b][t]||[]}
-const aeOldInit=initModels;initModels=function(){if(!currentBrand)return;const type=document.getElementById('sysType').value,list=document.getElementById('modelList'),label=document.getElementById('modelLabel'),count=currentBrand==='GREE'&&type==='MODULAR'?4:1;list.innerHTML='';label.textContent=count>1?'בחר עד 4 מעבים:':'בחר דגם:';for(let i=1;i<=count;i++){const x=document.createElement('select');x.id='modelSelect'+i;x.style.marginBottom='8px';x.onchange=()=>{toggleUI();calculate()};x.innerHTML='<option value="">'+(count>1?'— מעבה '+i+' —':'— בחר דגם —')+'</option>';aeModels(currentBrand,type).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=currentBrand==='GREE'?'GMV-'+m:m;x.appendChild(o)});list.appendChild(x)}toggleUI();calculate()};
+const aeOldInit=initModels;initModels=function(){if(!currentBrand)return;const type=document.getElementById('sysType').value,list=document.getElementById('modelList'),label=document.getElementById('modelLabel'),count=currentBrand==='GREE'&&['MODULAR','HEAT_RECOVERY','GMV9_FLEX'].includes(type)?4:1;list.innerHTML='';label.textContent=count>1?'בחר עד 4 מעבים:':'בחר דגם:';for(let i=1;i<=count;i++){const x=document.createElement('select');x.id='modelSelect'+i;x.style.marginBottom='8px';x.onchange=()=>{toggleUI();calculate()};x.innerHTML='<option value="">'+(count>1?'— מעבה '+i+' —':'— בחר דגם —')+'</option>';((currentBrand==='GREE'&&type==='HEAT_RECOVERY')?Object.keys(GREE_HR_DATA):(currentBrand==='GREE'&&type==='GMV9_FLEX')?Object.keys(GREE_GMV9_DATA):aeModels(currentBrand,type)).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=currentBrand==='GREE'?'GMV-'+m:m;x.appendChild(o)});list.appendChild(x)}toggleUI();calculate()};
 function aeApply(){const d=aeGet(),n=d.names||{};[['cardGree','GREE'],['cardPrime','PRIME'],['cardToshiba','TOSHIBA']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.textContent=n[k]||k});document.querySelectorAll('.tech-brand-btn').forEach((e,i)=>e.textContent=n[['GREE','PRIME','TOSHIBA'][i]]||['GREE','PRIME','TOSHIBA'][i]);if(d.factors)Object.keys(d.factors).forEach(b=>Object.assign(pipeFactors[b],d.factors[b]));if(d.advanced){if(d.advanced.greeFullData){Object.keys(greeFullData).forEach(k=>delete greeFullData[k]);Object.assign(greeFullData,d.advanced.greeFullData)}[['TOSHIBA_TABLE2',TOSHIBA_TABLE2],['TOSHIBA_MODEL_FIXED',TOSHIBA_MODEL_FIXED],['TOSHIBA_MODEL_BONUS',TOSHIBA_MODEL_BONUS],['SMMSU_SYSTEM_BONUS',SMMSU_SYSTEM_BONUS],['SMMSU_STANDARD',SMMSU_STANDARD],['SMMSU_HE',SMMSU_HE],['SMMSU_DX',SMMSU_DX],['SMMSU_HOT_WATER',SMMSU_HOT_WATER]].forEach(([k,o])=>{if(d.advanced[k]){Object.keys(o).forEach(x=>delete o[x]);Object.assign(o,d.advanced[k])}})}if(d.tech)Object.keys(d.tech).forEach(b=>{const e=document.getElementById('tech-'+b.toLowerCase());if(e)e.innerHTML=d.tech[b]});aeAddTechTools()}
 function aeOpen(){document.getElementById('adminEditor').classList.add('open');aeFill()}function aeClose(){document.getElementById('adminEditor').classList.remove('open')}function aeTab(id,b){document.querySelectorAll('.ae-pane').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.ae-tab').forEach(x=>x.classList.remove('active'));document.getElementById('ae-'+id).classList.add('active');b.classList.add('active');if(id==='gas')aeLoadGas()}
 function aeFill(){const d=aeGet(),n=d.names||{};['GREE','PRIME','TOSHIBA'].forEach(k=>document.getElementById('aeName'+k).value=n[k]||k);aeLoadGas()}
@@ -3057,6 +3094,84 @@ const trOldStop=aeStopTech;aeStopTech=function(save){if(save){document.querySele
     window.addEventListener('DOMContentLoaded', function(){ injectEditorTab(); wireLock(); });
     if (document.readyState !== 'loading') { injectEditorTab(); wireLock(); }
 })();
+</script>
+<script>
+/* PRIME 08-12 / 7G MINI refrigerant calculator extension */
+const PRIME_7G_MODELS = ['PRIME 08 7G','PRIME 10 7G','PRIME 12 7G'];
+const PRIME_7G_SINGLE_MAX = {'PRIME 08 7G':17,'PRIME 10 7G':19,'PRIME 12 7G':21};
+const PRIME_7G_MAX = {
+  'PRIME 08 7G|PRIME 08 7G':24,
+  'PRIME 08 7G|PRIME 10 7G':28,
+  'PRIME 08 7G|PRIME 12 7G':31,
+  'PRIME 10 7G|PRIME 10 7G':31,
+  'PRIME 10 7G|PRIME 12 7G':33,
+  'PRIME 12 7G|PRIME 12 7G':36
+};
+function prime7gKey(a,b){ return [a,b].sort((x,y)=>PRIME_7G_MODELS.indexOf(x)-PRIME_7G_MODELS.indexOf(y)).join('|'); }
+function prime7gIsActive(){ return currentBrand==='PRIME' && document.getElementById('sysType').value==='MINI' && document.getElementById('modelSelect1')?.value==='PRIME 08-12 / 7G'; }
+function prime7gBuildOutdoorSelectors(){
+  let box=document.getElementById('prime7gOutdoorBox');
+  if(!box){ box=document.createElement('div'); box.id='prime7gOutdoorBox'; document.getElementById('modelList').appendChild(box); }
+  box.innerHTML='<div class="section-label" style="margin-top:8px">בחר עד 2 מעבים</div>';
+  for(let i=1;i<=2;i++){
+    const sel=document.createElement('select'); sel.id='prime7gOutdoor'+i; sel.style.marginBottom='8px';
+    sel.innerHTML='<option value="">— מעבה '+i+' —</option>'+PRIME_7G_MODELS.map(m=>'<option value="'+m+'">'+m+'</option>').join('');
+    sel.addEventListener('change',calculate); box.appendChild(sel);
+  }
+  let info=document.getElementById('prime7gInfo');
+  if(!info){ info=document.createElement('div'); info.id='prime7gInfo'; info.style.cssText='margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,102,0,.09);border:1px solid rgba(255,102,0,.35);line-height:1.7;font-size:13px'; document.getElementById('resultBox').appendChild(info); }
+}
+const PRIME_MINI_DISPLAY_NAMES = {
+  'PRIME 032':'PRIME 032 / 7G',
+  'PRIME 04':'PRIME-OM04 וגם PRIME-OM04/7G',
+  'PRIME 05':'PRIME-OM05 וגם PRIME-OM05/ 7G',
+  'PRIME 06':'PRIME-OM06 וגם PRIME-OM06/ 7G',
+  'PRIME 07':'PRIME-OM07 וגם PRIME-OM07/ 7G',
+  'PRIME 08':'PRIME-OM08',
+  'PRIME 10':'PRIME-OM10',
+  'PRIME 12':'PRIME-OM12',
+  'PRIME 08-12 / 7G':'PRIME-OM08-12/7G'
+};
+function primeApplyMiniDisplayNames(sel){
+  if(!sel) return;
+  Array.from(sel.options).forEach(o=>{ if(PRIME_MINI_DISPLAY_NAMES[o.value]) o.textContent=PRIME_MINI_DISPLAY_NAMES[o.value]; });
+}
+const prime7gInitBase=initModels;
+initModels=function(){
+  prime7gInitBase();
+  if(currentBrand==='PRIME' && document.getElementById('sysType').value==='MINI'){
+    const sel=document.getElementById('modelSelect1');
+    primeApplyMiniDisplayNames(sel);
+    if(sel && !Array.from(sel.options).some(o=>o.value==='PRIME 08-12 / 7G')){
+      const o=document.createElement('option'); o.value='PRIME 08-12 / 7G'; o.textContent='PRIME-OM08-12/7G'; sel.appendChild(o);
+    }
+    if(sel){
+      const old=sel.onchange;
+      sel.onchange=()=>{ if(old) old.call(sel); if(sel.value==='PRIME 08-12 / 7G') { prime7gBuildOutdoorSelectors(); ['row14','row38','row12','row58','row34'].forEach(id=>document.getElementById(id)?.classList.remove('hidden')); } else {document.getElementById('prime7gOutdoorBox')?.remove();document.getElementById('prime7gInfo')?.remove();} toggleUI(); if(sel.value==='PRIME 08-12 / 7G') ['row14','row38','row12','row58','row34'].forEach(id=>document.getElementById(id)?.classList.remove('hidden')); calculate(); };
+    }
+  } else { document.getElementById('prime7gOutdoorBox')?.remove(); document.getElementById('prime7gInfo')?.remove(); }
+};
+const prime7gCalculateBase=calculate;
+calculate=function(){
+  prime7gCalculateBase();
+  if(!prime7gIsActive()) return;
+  const p=id=>parseFloat(document.getElementById(id)?.value)||0;
+  const addKg=(p('p14')*22+p('p38')*54+p('p12')*110+p('p58')*170+p('p34')*250)/1000;
+  document.getElementById('totalResult').innerText=addKg.toFixed(3);
+  const selected=[1,2].map(i=>document.getElementById('prime7gOutdoor'+i)?.value).filter(Boolean);
+  const factoryKg=selected.length*5.9;
+  const combinedKg=factoryKg+addKg;
+  let info=document.getElementById('prime7gInfo'); if(!info){ prime7gBuildOutdoorSelectors(); info=document.getElementById('prime7gInfo'); }
+  let maxTotal=null;
+  if(selected.length===1) maxTotal=PRIME_7G_SINGLE_MAX[selected[0]] ?? null;
+  if(selected.length===2) maxTotal=PRIME_7G_MAX[prime7gKey(selected[0],selected[1])] ?? null;
+  const maxAddition=maxTotal===null ? addKg : Math.max(0,maxTotal-factoryKg);
+  const finalAddition=Math.min(addKg,maxAddition);
+  document.getElementById('totalResult').innerText=finalAddition.toFixed(3);
+  let html='<strong>תוספת גז סופית נדרשת: '+finalAddition.toFixed(3)+' ק״ג</strong>';
+  if(maxTotal!==null && addKg>maxAddition) html+='<br><span style="color:#c62828;font-weight:700">התוספת הוגבלה למקסימום המותר עבור המעבה או שילוב המעבים.</span>';
+  info.innerHTML=html;
+};
 </script>
 </body>
 </html>
